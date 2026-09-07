@@ -1,674 +1,1107 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>🦀大関西2026散策</title>
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- React & Babel (使用 cdnjs 以提升 iOS 穩定度) -->
-  <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
-  <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
-  <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
-  
-  <!-- SheetJS & Tesseract -->
-  <script crossorigin="anonymous" src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
-  <script crossorigin="anonymous" src="https://unpkg.com/tesseract.js@v2.1.0/dist/tesseract.min.js"></script>
-
-  <!-- iOS Web App Meta -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#FF6B6B">
-
-  <!-- 
-    App Icon (Base64 PNG 模擬)
-    設計理念：
-    - 背景：慶典紅 (#D32F2F)
-    - 主角：松葉蟹 (Snow Crab)
-    - 特色：出雲大社注連繩 (Shimenawa) 在上方守護
-    - 點綴：雪花 (Snowflakes) 代表冬季/雪蟹
-  -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF8A80'/%3E%3Cstop offset='100%25' stop-color='%23D32F2F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' fill='url(%23bg)' rx='40'/%3E%3C!-- 出雲大社 注連繩 --%3E%3Cpath d='M20 40 Q 90 80 160 40' stroke='%23FFD54F' stroke-width='14' fill='none' stroke-linecap='round'/%3E%3Cpath d='M20 40 Q 90 80 160 40' stroke='%238D6E63' stroke-width='2' fill='none' stroke-dasharray='10 5' opacity='0.5'/%3E%3C!-- 垂墜的紙垂 (Shide) --%3E%3Cpath d='M50 60 L 40 80 L 60 80 Z' fill='white'/%3E%3Cpath d='M90 65 L 80 85 L 100 85 Z' fill='white'/%3E%3Cpath d='M130 60 L 120 80 L 140 80 Z' fill='white'/%3E%3C!-- 松葉蟹 --%3E%3Cg transform='translate(0, 10)'%3E%3Cpath fill='%23B71C1C' d='M45 110 Q 90 90 135 110 Q 145 130 135 150 Q 90 160 45 150 Q 35 130 45 110 Z'/%3E%3Cpath fill='%23FFEBEE' d='M55 115 Q 90 100 125 115 Q 130 125 125 135 Q 90 145 55 135 Q 50 125 55 115 Z' opacity='0.3'/%3E%3C!-- 蟹腳 --%3E%3Cpath stroke='%23B71C1C' stroke-width='6' stroke-linecap='round' fill='none' d='M35 115 Q 10 90 20 60'/%3E%3Cpath stroke='%23B71C1C' stroke-width='6' stroke-linecap='round' fill='none' d='M145 115 Q 170 90 160 60'/%3E%3Cpath stroke='%23B71C1C' stroke-width='4' stroke-linecap='round' fill='none' d='M40 130 L 15 130 M 40 140 L 20 145 M 140 130 L 165 130 M 140 140 L 160 145'/%3E%3C!-- 眼睛 --%3E%3Ccircle cx='30' cy='60' r='5' fill='black'/%3E%3Ccircle cx='150' cy='60' r='5' fill='black'/%3E%3C/g%3E%3C!-- 雪花 --%3E%3Cg fill='white' opacity='0.9'%3E%3Ccircle cx='90' cy='25' r='3'/%3E%3Ccircle cx='160' cy='150' r='4'/%3E%3Ccircle cx='20' cy='140' r='2'/%3E%3Cpath d='M85 25 L 95 25 M 90 20 L 90 30' stroke='white' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23FF6B6B' rx='40'/%3E%3Ctext x='90' y='110' font-size='80' text-anchor='middle' fill='white'%3E🦀%3C/text%3E%3C/svg%3E">
-
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Hi+Melody&display=swap');
+    <meta charset="UTF-8">
+    <!-- 針對 iOS PWA (漸進式網頁應用) 的專屬優化設定 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="課堂登記本">
+    <title>教師課堂表現登記系統</title>
     
-    body { 
-      font-family: 'Gaegu', cursive; 
-      background-color: #E0F7FA; 
-      -webkit-tap-highlight-color: transparent; 
-      overscroll-behavior-y: none; 
-      user-select: none;
-      font-weight: 700;
-      color: #2d3436;
-      height: 100dvh; 
-      width: 100vw;
-      overflow: hidden;
-    }
-    
-    .safe-area-top { padding-top: env(safe-area-inset-top); background-color: #FF6B6B; }
-    .safe-area-bottom { padding-bottom: max(env(safe-area-inset-bottom), 20px); background-color: white; }
-    
-    .korean-3d-btn { transition: all 0.1s; box-shadow: 0px 3px 0px 0px rgba(0,0,0,0.15); transform: translateY(0); }
-    .korean-3d-btn:active { transform: translateY(3px); box-shadow: 0px 0px 0px 0px rgba(0,0,0,0.15); }
-    .paper-texture { background-color: #fffbf0; background-image: radial-gradient(#d4c5a6 0.8px, transparent 0.8px); background-size: 12px 12px; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .fade-in { animation: fadeIn 0.3s ease-in-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
-    
-    input, select, textarea { font-size: 18px !important; font-family: 'Gaegu', cursive; font-weight: 700; }
-    .snap-x-mandatory { scroll-snap-type: x mandatory; }
-    .snap-center { scroll-snap-align: center; }
-    .loading-spin { animation: spin 1s linear infinite; }
-    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    <!-- 自動生成 iOS 可愛 PNG 圖示的魔法腳本 (免載圖檔) -->
+    <script>
+        (function generateCuteAppleIcon() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1024;
+            canvas.height = 1024;
+            const ctx = canvas.getContext('2d');
 
-    #loading-screen {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        height: 100%;
-        color: #FF6B6B;
-        font-size: 24px;
-        font-weight: bold;
-        background-color: #E0F7FA;
-    }
-  </style>
+            // 1. 繪製清新的薄荷綠漸層背景
+            const grad = ctx.createLinearGradient(0, 0, 0, 1024);
+            grad.addColorStop(0, '#A7F3D0'); 
+            grad.addColorStop(1, '#00704A'); 
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 1024, 1024);
 
-  <script>
-    // 錯誤捕捉機制
-    window.onerror = function(message, source, lineno, colno, error) {
-      if (message.includes('ResizeObserver')) return false;
-      const root = document.getElementById('root');
-      if (root) {
-        root.innerHTML = `
-          <div style="padding: 40px 20px; text-align: center; font-family: sans-serif; height: 100%; overflow: auto;">
-            <div style="font-size: 48px; margin-bottom: 20px;">🦀</div>
-            <h2 style="font-size: 24px; color: #FF6B6B; margin-bottom: 10px;">哎呀！程式載入有點問題</h2>
-            <p style="color: #666; margin-bottom: 20px;">iPhone/iPad 用戶：請嘗試清除快取或檢查網路。</p>
-            <div style="background: #f5f5f5; padding: 10px; border-radius: 8px; font-size: 12px; text-align: left; margin-bottom: 20px; word-break: break-all;">錯誤: ${message}</div>
-            <button onclick="localStorage.clear(); window.location.reload()" style="padding:15px 30px; background:#FF6B6B; color:white; border-radius: 25px; border:none; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">重置 App</button>
-          </div>
-        `;
-      }
-    };
-  </script>
+            // 圓角矩形輔助函數
+            function drawRoundRect(x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.lineTo(x + w - r, y);
+                ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+                ctx.lineTo(x + w, y + h - r);
+                ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                ctx.lineTo(x + r, y + h);
+                ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+                ctx.lineTo(x, y + r);
+                ctx.quadraticCurveTo(x, y, x + r, y);
+                ctx.closePath();
+            }
+
+            // 2. 繪製筆記本陰影
+            ctx.shadowColor = 'rgba(0,0,0,0.25)';
+            ctx.shadowBlur = 40;
+            ctx.shadowOffsetY = 25;
+
+            // 3. 繪製白色的可愛筆記本本體
+            drawRoundRect(212, 162, 600, 700, 60);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            
+            ctx.shadowColor = 'transparent';
+
+            // 4. 筆記本上方的可愛銀色活頁圈
+            ctx.fillStyle = '#D1D5DB';
+            for(let i = 0; i < 4; i++) {
+                drawRoundRect(300 + i * 115, 120, 45, 90, 22);
+                ctx.fill();
+            }
+
+            // 5. 畫上可愛的腮紅
+            ctx.fillStyle = '#FCE7F3'; 
+            ctx.beginPath(); ctx.arc(360, 540, 45, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(664, 540, 45, 0, Math.PI*2); ctx.fill();
+
+            // 6. 畫上閃亮的眼睛
+            ctx.fillStyle = '#1F2937'; 
+            ctx.beginPath(); ctx.arc(420, 490, 40, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(604, 490, 40, 0, Math.PI*2); ctx.fill();
+            // 眼睛小反光
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath(); ctx.arc(410, 475, 14, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(594, 475, 14, 0, Math.PI*2); ctx.fill();
+
+            // 7. 畫上開心的微笑
+            ctx.strokeStyle = '#1F2937';
+            ctx.lineWidth = 18;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.arc(512, 510, 70, 0.15*Math.PI, 0.85*Math.PI, false);
+            ctx.stroke();
+
+            // 8. 加上代表表現優良的橘色大打勾
+            ctx.strokeStyle = '#F59E0B'; 
+            ctx.lineWidth = 55;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(380, 680);
+            ctx.lineTo(480, 780);
+            ctx.lineTo(700, 560);
+            ctx.stroke();
+
+            // 將畫布轉為 Base64 PNG 圖片格式
+            const pngUrl = canvas.toDataURL('image/png');
+            
+            // 寫入 HTML Head 讓 iOS 讀取為 App 圖示
+            const appleIcon = document.createElement('link');
+            appleIcon.rel = 'apple-touch-icon';
+            appleIcon.href = pngUrl;
+            document.head.appendChild(appleIcon);
+
+            const standardIcon = document.createElement('link');
+            standardIcon.rel = 'icon';
+            standardIcon.href = pngUrl;
+            document.head.appendChild(standardIcon);
+        })();
+    </script>
+
+    <!-- 引入 Tailwind CSS (負責畫面美化排版) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 引入 React 核心庫 -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- 引入 Babel -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        body { -webkit-tap-highlight-color: transparent; }
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+        .custom-scrollbar:hover::-webkit-scrollbar-thumb { background: #9ca3af; }
+        
+        /* 隱藏預設 select 箭頭 */
+        select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+    </style>
 </head>
-<body class="overflow-hidden bg-[#E0F7FA]">
-  <div id="root" class="h-full w-full">
-      <div id="loading-screen">
-          <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="loading-spin mb-4 text-[#FF6B6B]"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-          <div>🦀 您的專屬行程表準備中...</div>
-          <div style="font-size: 14px; margin-top: 10px; color: #666;">正在為 iPhone 優化中</div>
-      </div>
-  </div>
+<body class="bg-[#F9F9F6] selection:bg-green-200 font-sans text-gray-800">
+    <div id="root"></div>
 
-  <script type="text/babel">
-    const { useState, useEffect, useRef } = React;
+    <script type="text/babel">
+        const { useState, useEffect, useRef, useMemo } = React;
 
-    // 安全儲存層
-    const safeStorage = {
-        getItem: (key) => { try { return localStorage.getItem(key); } catch (e) { return null; } },
-        setItem: (key, value) => { try { localStorage.setItem(key, value); } catch (e) { } }
-    };
+        // --- 內建 SVG 圖示元件庫 ---
+        const Icon = ({ name, size = 24, className = "" }) => {
+            const icons = {
+                "pen-tool": <><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></>,
+                "history": <><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></>,
+                "download": <><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></>,
+                "x": <><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></>,
+                "check-circle-2": <><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></>,
+                "trash-2": <><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></>,
+                "settings": <><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></>,
+                "users": <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></>,
+                "plus": <><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></>,
+                "chevron-left": <><polyline points="15 18 9 12 15 6"/></>,
+                "thumbs-up": <><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z"/></>,
+                "thumbs-down": <><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22h0a3.13 3.13 0 0 1-3-3.88Z"/></>,
+                "save": <><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></>,
+                "upload": <><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></>,
+                "search": <><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></>,
+                "pencil": <><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></>,
+                "check": <><polyline points="20 6 9 17 4 12"/></>,
+                "user-x": <><path d="M16 21v-2a4 4 0 0 0-4-4H5c-1.1 0-2 .9-2 2v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></>,
+                "user-check": <><path d="M16 21v-2a4 4 0 0 0-4-4H5c-1.1 0-2 .9-2 2v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></>,
+                "alert-triangle": <><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></>,
+                "clipboard": <><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></>
+            };
+            return (
+                <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                    {icons[name]}
+                </svg>
+            );
+        };
 
-    // --- Icons ---
-    const Icon = ({ children, size = 24, className = "" }) => (
-      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className}>{children}</svg>
-    );
-    // 定義所有圖示
-    const Icons = {
-      Plus: (p) => <Icon {...p}><path d="M5 12h14"/><path d="M12 5v14"/></Icon>,
-      Trash2: (p) => <Icon {...p}><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></Icon>,
-      ShoppingBag: (p) => <Icon {...p}><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></Icon>,
-      Map: (p) => <Icon {...p}><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></Icon>,
-      Coins: (p) => <Icon {...p}><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></Icon>,
-      Check: (p) => <Icon {...p}><polyline points="20 6 9 17 4 12"/></Icon>,
-      X: (p) => <Icon {...p}><path d="M18 6 6 18"/><path d="m6 6 12 12"/></Icon>,
-      FileSpreadsheet: (p) => <Icon {...p}><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2"/><path d="M8 17h2"/><path d="M14 13h2"/><path d="M14 17h2"/></Icon>,
-      Settings: (p) => <Icon {...p}><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.72l-.15.1a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.72l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></Icon>,
-      Refresh: (p) => <Icon {...p}><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></Icon>,
-      Camera: (p) => <Icon {...p}><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></Icon>,
-      Navigation: (p) => <Icon {...p}><polygon points="3 11 22 2 13 21 11 13 3 11"/></Icon>,
-      Loader: (p) => <Icon {...p}><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></Icon>,
-      Image: (p) => <Icon {...p}><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></Icon>,
-      Suitcase: (p) => <Icon {...p}><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></Icon>,
-      Calendar: (p) => <Icon {...p}><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></Icon>,
-      Star: (p) => <Icon {...p}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></Icon>,
-      Utensils: (p) => <Icon {...p}><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></Icon>,
-      Train: (p) => <Icon {...p}><rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><path d="M8 15h0"/><path d="M16 15h0"/></Icon>,
-      Home: (p) => <Icon {...p}><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></Icon>,
-      ListPlus: (p) => <Icon {...p}><path d="M11 12H3"/><path d="M16 6H3"/><path d="M16 18H3"/><path d="M18 9v6"/><path d="M21 12h-6"/></Icon>,
-    };
+        const DEFAULT_GROUPS = [
+            { id: 'g1', name: '國三' },
+            { id: 'g2', name: '國一' }
+        ];
 
-    // --- 匯入的行程資料 ---
-    const IMPORTED_ITINERARY = [
-      { id: 1, date: '2026-02-02', weekday: '日', content: '高雄(華航) → 大阪 → 17:00名門大洋渡輪 (前往門司港)', transport: '名門大洋渡輪', stay: '船上住宿 (¥15000)', food: '船上自助餐', highlights: '瀨戶內海夜景', photo: null },
-      { id: 2, date: '2026-02-03', weekday: '一', content: '抵達門司港 → 門司港懷舊區 → 小倉城 → 福岡博多', transport: 'JR九州(福岡廣域)1 (¥3500)', stay: '福岡 Quintessa hotel博多', food: '燒咖哩', highlights: '懷舊建築、小倉城', photo: null },
-      { id: 3, date: '2026-02-04', weekday: '二', content: '太宰府、柳川 → 櫛田神社 → 川端通商店街 → 博多運河城', transport: 'JR九州(福岡廣域)2', stay: '福岡 Quintessa hotel博多', food: '屋台料理', highlights: '太宰府天滿宮', photo: null },
-      { id: 4, date: '2026-02-05', weekday: '三', content: '福岡 → (1hr) 廣島嚴島神社 → 岡山', transport: 'JR西日本全區Pass1 (¥26000)', stay: '岡山東橫inn (¥7315)', food: '廣島燒/牡蠣', highlights: '海上鳥居', photo: null },
-      { id: 5, date: '2026-02-06', weekday: '四', content: '岡山 → 出雲市 → 出雲大社 → 鳥取', transport: 'JR西日本全區Pass2', stay: '鳥取東橫inn (¥6745)', food: '出雲蕎麥麵', highlights: '注連繩、結緣', photo: null },
-      { id: 6, date: '2026-02-07', weekday: '五', content: '鳥取砂丘 → (城崎溫泉) → 京都', transport: '觀光計程車3小時 (¥4000)', stay: 'Ala hotel 京都站前 (¥34170)', food: '松葉蟹料理', highlights: '砂丘、溫泉', photo: null },
-      { id: 7, date: '2026-02-08', weekday: '六', content: '來預約觀光火車', transport: '觀光火車', stay: 'Ala hotel 京都站前', food: '懷石料理', highlights: '觀光列車體驗', photo: null },
-      { id: 8, date: '2026-02-09', weekday: '日', content: '京都 → 敦賀 → 金澤 → 京都', transport: 'JR特急雷鳥號', stay: 'Ala hotel 京都站前', food: '海鮮丼', highlights: '金澤兼六園', photo: null },
-      { id: 9, date: '2026-02-10', weekday: '一', content: '梅田搭阪急巴士 → 勝尾寺 達摩 → 難波Salmon Kat → 臨空城OMO', transport: 'JR西日本全區Pass7', stay: '臨空城OMO 7', food: 'Salmon Kat', highlights: '勝尾寺達摩', photo: null },
-      { id: 10, date: '2026-02-11', weekday: '二', content: '臨空城購物 → 傍晚返高雄 (長榮BR147 20:20~22:55)', transport: '飛機', stay: '溫暖的家', food: '飛機餐', highlights: '滿載而歸', photo: null },
-    ];
-    
-    const INITIAL_SHOPPING = [
-      { id: 1, item: '合利他命', budget: 5000, bought: false, store: '松本清', priority: 'high', type: 'self', note: '' },
-    ];
-    
-    const INITIAL_PACKING_CATEGORIES = ['重要證件 & 隨身', '洗漱 & 護理', '醫藥 & 保健', '美妝 & 保養', '衣物 & 穿搭', '電子 & 雜物'];
-    const INITIAL_PACKING_LIST = [
-        { id: 101, category: '重要證件 & 隨身', item: '護照 / 簽證', checked: false },
-        { id: 102, category: '重要證件 & 隨身', item: '機票 / 憑證 (VJW截圖)', checked: false },
-        { id: 103, category: '重要證件 & 隨身', item: '錢包 (現金/信用卡)', checked: false },
-        { id: 104, category: '重要證件 & 隨身', item: '行動電源', checked: false },
-        { id: 201, category: '洗漱 & 護理', item: '牙刷 / 牙膏組', checked: false },
-        { id: 202, category: '洗漱 & 護理', item: '洗面乳 / 卸妝乳', checked: false },
-        { id: 203, category: '洗漱 & 護理', item: '洗髮精 / 沐浴乳', checked: false },
-        { id: 301, category: '醫藥 & 保健', item: '暈車 / 暈機藥', checked: false },
-        { id: 302, category: '醫藥 & 保健', item: '胃藥 / 胃散', checked: false },
-        { id: 303, category: '醫藥 & 保健', item: '感冒藥 / 止痛藥', checked: false },
-        { id: 304, category: '醫藥 & 保健', item: '過敏藥', checked: false },
-        { id: 305, category: '醫藥 & 保健', item: 'OK繃 / 外傷藥膏', checked: false },
-        { id: 401, category: '美妝 & 保養', item: '防曬用品 / 蘆薈凝膠', checked: false },
-        { id: 402, category: '美妝 & 保養', item: '基礎保養品', checked: false },
-        { id: 501, category: '衣物 & 穿搭', item: '換洗衣物 (洋蔥式)', checked: false },
-        { id: 502, category: '衣物 & 穿搭', item: '好走的鞋', checked: false },
-        { id: 601, category: '電子 & 雜物', item: '充電器 / 轉接頭', checked: false },
-        { id: 602, category: '電子 & 雜物', item: '網卡 / Wifi機', checked: false },
-    ];
-    
-    const INITIAL_PAYMENT_METHODS = ['現金', '信用卡(中信)', '信用卡(富邦J)', '西瓜卡'];
-    const INITIAL_BOOKING_PLATFORMS = ['現場', 'Klook', 'Kkday', 'Booking', 'Agoda', '東橫INN', 'Haft'];
-    const CATEGORIES = ['🍜 飲食', '🚃 交通', '🏨 住宿', '🛍️ 購物', '🎫 門票', '📝 其他'];
-    const CURRENCIES = [
-        { code: 'JPY', label: '🇯🇵 JPY', rateKey: 'JPY_TWD', symbol: '¥' },
-        { code: 'TWD', label: '🇹🇼 TWD', rateKey: 'TWD_TWD', symbol: '$' },
-    ];
-    const BUTTON_COLORS = ['#FF9F43', '#4ECDC4', '#FF6B6B', '#6C5CE7', '#FFA502'];
+        const DEFAULT_CLASSES = {
+            '901': [
+                { id: '1', name: '王小明' }, { id: '2', name: '陳小華' },
+                { id: '3', name: '李大仁' }, { id: '4', name: '張小芬' },
+                { id: '5', name: '林美麗' }
+            ]
+        };
 
-    // --- Main App ---
-    function App() {
-      // 狀態載入邏輯：優先讀取 LocalStorage，若無則使用匯入的 IMPORTED_ITINERARY
-      const loadState = (key, defaultVal) => {
-        try { 
-            const val = safeStorage.getItem(key);
-            if (val === null) return defaultVal;
-            return JSON.parse(val) || defaultVal; 
-        } catch (e) { return defaultVal; }
-      };
+        const DEFAULT_CLASS_GROUPS = { '901': 'g1' };
 
-      const [activeTab, setActiveTab] = useState('itinerary');
-      
-      // 使用匯入的行程作為預設值
-      const [itinerary, setItinerary] = useState(() => loadState('crab_itinerary_v17', IMPORTED_ITINERARY));
-      const [expenses, setExpenses] = useState(() => loadState('crab_expenses_v17', []));
-      const [shoppingList, setShoppingList] = useState(() => loadState('crab_shopping_v17', INITIAL_SHOPPING));
-      const [packingList, setPackingList] = useState(() => loadState('crab_packing_v17', INITIAL_PACKING_LIST));
-      const [packingCategories, setPackingCategories] = useState(() => loadState('crab_packing_cats_v17', INITIAL_PACKING_CATEGORIES));
-      const [paymentMethods, setPaymentMethods] = useState(() => loadState('crab_methods_v17', INITIAL_PAYMENT_METHODS));
-      const [bookingPlatforms, setBookingPlatforms] = useState(() => loadState('crab_platforms_v17', INITIAL_BOOKING_PLATFORMS));
-      const [budgetSettings, setBudgetSettings] = useState(() => loadState('crab_budget_v17', { 
-          totalTWD: 60000, 
-          startDate: '2026-02-02',
-          rates: { JPY_TWD: 0.215, TWD_TWD: 1 } 
-      }));
+        const DEFAULT_TAGS = {
+            positive: [
+                { id: 'p1', label: '上課發言', value: 1 },
+                { id: 'p2', label: '分組合作', value: 2 },
+                { id: 'p3', label: '熱心服務', value: 1 }
+            ],
+            negative: [
+                { id: 'n1', label: '未交作業', value: -1 },
+                { id: 'n2', label: '上課聊天', value: -1 },
+                { id: 'n3', label: '遲到', value: -1 }
+            ]
+        };
 
-      // UI States
-      const [showSettingsModal, setShowSettingsModal] = useState(false);
-      const [showExportModal, setShowExportModal] = useState(false);
-      const [showBatchModal, setShowBatchModal] = useState(false);
-      const [batchType, setBatchType] = useState(null); 
-      const [batchText, setBatchText] = useState('');
-      const [expenseFilter, setExpenseFilter] = useState('all');
-      const [currentDayIndex, setCurrentDayIndex] = useState(0);
-      const dayScrollRef = useRef(null);
-      const [isScanning, setIsScanning] = useState(false);
-      const [scanType, setScanType] = useState(null); 
-      const fileInputRef = useRef(null);
-      const [targetDayId, setTargetDayId] = useState(null);
-      const [newPackingItemText, setNewPackingItemText] = useState('');
-      const [activePackingCategory, setActivePackingCategory] = useState(null);
-      const [newCategoryName, setNewCategoryName] = useState('');
+        function App() {
+            const [view, setView] = useState('main');
+            
+            // 核心資料狀態
+            const [groups, setGroups] = useState(DEFAULT_GROUPS);
+            const [classes, setClasses] = useState(DEFAULT_CLASSES);
+            const [classGroups, setClassGroups] = useState(DEFAULT_CLASS_GROUPS);
+            const [tags, setTags] = useState(DEFAULT_TAGS);
+            const [records, setRecords] = useState({});
+            const [leaveStatus, setLeaveStatus] = useState({});
+            
+            const [activeGroupId, setActiveGroupId] = useState('g1');
+            const [selectedClass, setSelectedClass] = useState('');
+            const [searchKeyword, setSearchKeyword] = useState('');
+            const [toast, setToast] = useState(null);
+            
+            const [modal, setModal] = useState({ isOpen: false, type: null, student: null });
+            const [tempGrade, setTempGrade] = useState('');
+            const [gradeTitle, setGradeTitle] = useState('平時測驗');
+            
+            // 管理後台狀態
+            const [newGroupName, setNewGroupName] = useState('');
+            const [editClass, setEditClass] = useState('');
+            const [newClassGroup, setNewClassGroup] = useState('g1');
+            const [newStudent, setNewStudent] = useState({ id: '', name: '' });
+            const [newTag, setNewTag] = useState({ label: '', value: 1, type: 'positive' });
+            
+            // 批次匯入狀態
+            const [batchText, setBatchText] = useState('');
 
-      // Persistence
-      useEffect(() => { safeStorage.setItem('crab_itinerary_v17', JSON.stringify(itinerary)); }, [itinerary]);
-      useEffect(() => { safeStorage.setItem('crab_expenses_v17', JSON.stringify(expenses)); }, [expenses]);
-      useEffect(() => { safeStorage.setItem('crab_shopping_v17', JSON.stringify(shoppingList)); }, [shoppingList]);
-      useEffect(() => { safeStorage.setItem('crab_packing_v17', JSON.stringify(packingList)); }, [packingList]);
-      useEffect(() => { safeStorage.setItem('crab_packing_cats_v17', JSON.stringify(packingCategories)); }, [packingCategories]);
-      useEffect(() => { safeStorage.setItem('crab_methods_v17', JSON.stringify(paymentMethods)); }, [paymentMethods]);
-      useEffect(() => { safeStorage.setItem('crab_platforms_v17', JSON.stringify(bookingPlatforms)); }, [bookingPlatforms]);
-      useEffect(() => { safeStorage.setItem('crab_budget_v17', JSON.stringify(budgetSettings)); }, [budgetSettings]);
+            // 標籤編輯狀態
+            const [editingTagId, setEditingTagId] = useState(null);
+            const [editTagInput, setEditTagInput] = useState({ label: '', value: 1 });
+            
+            // 自訂對話框系統 (取代原生 alert, confirm, prompt)
+            const [dialog, setDialog] = useState({ isOpen: false, type: 'alert', title: '提示', message: '', defaultValue: '', onConfirm: null });
 
-      const [newExpense, setNewExpense] = useState({ date: itinerary[0]?.date || '', item: '', amount: '', currency: 'JPY', category: '🍜 飲食', method: paymentMethods[0], platform: bookingPlatforms[0], note: '' });
-      const [newShopItem, setNewShopItem] = useState({ item: '', budget: '', store: '', priority: 'high', type: 'self', note: '', splitCount: 1 });
+            const fileInputRef = useRef(null);
 
-      const formatDate = (dateStr) => { if(!dateStr) return ''; const d = new Date(dateStr); return `${d.getMonth()+1}/${d.getDate()}`; };
-      const getWeekday = (dateStr) => { const days = ['日', '一', '二', '三', '四', '五', '六']; return days[new Date(dateStr).getDay()]; };
+            useEffect(() => {
+                try {
+                    const savedGroups = localStorage.getItem('teacherApp_groups');
+                    const savedClasses = localStorage.getItem('teacherApp_classes');
+                    const savedClassGroups = localStorage.getItem('teacherApp_classGroups');
+                    const savedTags = localStorage.getItem('teacherApp_tags');
+                    const savedRecords = localStorage.getItem('teacherApp_records');
+                    const savedLeave = localStorage.getItem('teacherApp_leave');
+                    
+                    let loadedGroups = DEFAULT_GROUPS;
+                    if (savedGroups) {
+                        loadedGroups = JSON.parse(savedGroups);
+                        setGroups(loadedGroups);
+                        if (loadedGroups.length > 0) setActiveGroupId(loadedGroups[0].id);
+                    }
+                    
+                    if (savedClasses) setClasses(JSON.parse(savedClasses));
+                    if (savedClassGroups) setClassGroups(JSON.parse(savedClassGroups));
+                    if (savedTags) setTags(JSON.parse(savedTags));
+                    if (savedRecords) setRecords(JSON.parse(savedRecords));
+                    if (savedLeave) setLeaveStatus(JSON.parse(savedLeave));
+                } catch (e) {
+                    console.error("LocalStorage 讀取失敗", e);
+                }
+            }, []);
 
-      const updateItineraryDates = () => {
-          if (!budgetSettings.startDate) return;
-          const start = new Date(budgetSettings.startDate);
-          const newItinerary = itinerary.map((item, index) => {
-              const d = new Date(start); d.setDate(start.getDate() + index);
-              return { ...item, date: d.toISOString().split('T')[0], weekday: getWeekday(d.toISOString().split('T')[0]) };
-          });
-          setItinerary(newItinerary); alert('行程日期已全部更新！');
-      };
+            useEffect(() => {
+                const classesInGroup = Object.keys(classes).filter(cls => classGroups[cls] === activeGroupId);
+                if (classesInGroup.length > 0) {
+                    if (!classesInGroup.includes(selectedClass)) {
+                        setSelectedClass(classesInGroup[0]);
+                    }
+                } else {
+                    setSelectedClass('');
+                }
+            }, [activeGroupId, classes, classGroups]);
 
-      const getExchangeRate = (currencyCode) => { return budgetSettings?.rates?.[`${currencyCode}_TWD`] || 1; };
+            const showToast = (message) => {
+                setToast(message);
+                setTimeout(() => setToast(null), 3000);
+            };
 
-      const getDailyTotal = (date) => {
-        const dailyExpenses = expenses.filter(e => e.date === date);
-        const totalTWD = dailyExpenses.reduce((acc, curr) => acc + Math.round(curr.amount * getExchangeRate(curr.currency)), 0);
-        return totalTWD;
-      };
+            const saveToStorage = (key, data) => {
+                try {
+                    localStorage.setItem(`teacherApp_${key}`, JSON.stringify(data));
+                } catch (e) {}
+            };
 
-      const openGoogleMaps = (e, content) => { e.stopPropagation(); window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(content)}`, '_blank'); };
-      const scrollToDay = (index) => { if (dayScrollRef.current) { const width = dayScrollRef.current.offsetWidth; dayScrollRef.current.scrollTo({ left: width * index, behavior: 'smooth' }); setCurrentDayIndex(index); }};
+            // 對話框輔助函數
+            const showDialog = (options) => {
+                setDialog({
+                    isOpen: true,
+                    type: options.type || 'alert',
+                    title: options.title || '提示',
+                    message: options.message || '',
+                    defaultValue: options.defaultValue || '',
+                    onConfirm: options.onConfirm || null
+                });
+            };
+            const closeDialog = () => setDialog(prev => ({ ...prev, isOpen: false }));
 
-      const compressImage = (file) => {
-        return new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.onload = (event) => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    let width = img.width; let height = img.height;
-                    if (width > 800) { height = Math.round((height * 800) / width); width = 800; }
-                    canvas.width = width; canvas.height = height;
-                    const ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, width, height);
-                    resolve(canvas.toDataURL('image/jpeg', 0.7));
-                }; img.src = event.target.result;
-            }; reader.readAsDataURL(file);
-        });
-      };
+            const toggleLeaveStatus = (studentId) => {
+                const studentKey = `${selectedClass}-${studentId}`;
+                setLeaveStatus(prev => {
+                    const newStatus = { ...prev, [studentKey]: !prev[studentKey] };
+                    saveToStorage('leave', newStatus);
+                    return newStatus;
+                });
+            };
 
-      const handleFileSelect = async (e) => {
-        const file = e.target.files[0]; if (!file) return; setIsScanning(true);
-        try {
-            if (scanType === 'photo' && targetDayId) {
-                const base64 = await compressImage(file);
-                updateItinerary(targetDayId, 'photo', base64); alert('照片已儲存！');
-            } else {
-                if (typeof Tesseract === 'undefined') {
-                    alert('OCR 功能載入中，請稍後。');
-                    setIsScanning(false);
+            const addRecord = (studentId, type, detail, value = null) => {
+                const studentKey = `${selectedClass}-${studentId}`;
+                if (leaveStatus[studentKey]) {
+                    showToast("該學生請假中，無法登記！");
                     return;
                 }
-                const { data: { text } } = await Tesseract.recognize(file, 'eng+jpn+chi_tra');
-                if (scanType === 'itinerary' && targetDayId) {
-                    const cleanedText = text.replace(/\s+/g, ' ').trim();
-                    const currentContent = itinerary.find(d => d.id === targetDayId)?.content || '';
-                    updateItinerary(targetDayId, 'content', currentContent + `\n${cleanedText}`); alert('行程辨識成功！');
-                } else if (scanType === 'receipt') {
-                    const numbers = text.match(/\d{1,3}(,\d{3})*(\.\d+)?/g) || [];
-                    const cleanNumbers = numbers.map(n => parseFloat(n.replace(/,/g, ''))).filter(n => n > 100); 
-                    const maxAmount = cleanNumbers.length > 0 ? Math.max(...cleanNumbers) : '';
-                    let guessedCategory = '🍜 飲食';
-                    const lowerText = text.toLowerCase();
-                    if (lowerText.includes('uniqlo') || lowerText.includes('gu')) guessedCategory = '🛍️ 購物';
-                    else if (lowerText.includes('bus') || lowerText.includes('jr')) guessedCategory = '🚃 交通';
-                    else if (lowerText.includes('hotel')) guessedCategory = '🏨 住宿';
-                    setNewExpense(prev => ({ ...prev, amount: maxAmount || prev.amount, category: guessedCategory, note: 'OCR自動辨識' }));
-                    alert(`收據辨識完成！金額: ${maxAmount}`);
+
+                const newRecord = {
+                    id: Date.now().toString(),
+                    date: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }),
+                    type,
+                    detail,
+                    value: value ? Number(value) : null
+                };
+                
+                setRecords(prev => {
+                    const updated = { ...prev };
+                    if (!updated[studentKey]) updated[studentKey] = [];
+                    updated[studentKey] = [newRecord, ...updated[studentKey]];
+                    saveToStorage('records', updated);
+                    return updated;
+                });
+                showToast(`${detail} 已登記！`);
+            };
+
+            const deleteRecord = (studentKey, recordId) => {
+                setRecords(prev => {
+                    const updated = { ...prev };
+                    updated[studentKey] = updated[studentKey].filter(r => r.id !== recordId);
+                    saveToStorage('records', updated);
+                    return updated;
+                });
+            };
+
+            const clearAllRecords = () => {
+                showDialog({
+                    type: 'confirm',
+                    title: '⚠️ 警告：清空所有紀錄',
+                    message: "這將會清空所有學生的「加扣分」與「成績」紀錄！名單與設定會保留。確定要繼續嗎？",
+                    onConfirm: () => {
+                        setRecords({});
+                        saveToStorage('records', {});
+                        showToast("所有紀錄已成功清除！");
+                    }
+                });
+            };
+
+            const addGroup = () => {
+                if (!newGroupName.trim()) return;
+                const newId = `g${Date.now()}`;
+                const updatedGroups = [...groups, { id: newId, name: newGroupName.trim() }];
+                setGroups(updatedGroups);
+                saveToStorage('groups', updatedGroups);
+                setNewGroupName('');
+                showToast(`已新增年段：${newGroupName}`);
+            };
+
+            const deleteGroup = (groupId) => {
+                if (groups.length <= 1) {
+                    showDialog({ type: 'alert', message: "必須保留至少一個年段！" });
+                    return;
                 }
-            }
-        } catch (error) { console.error(error); alert('處理失敗，請重試'); } 
-        finally { setIsScanning(false); if(fileInputRef.current) fileInputRef.current.value = ''; setScanType(null); setTargetDayId(null); }
-      };
+                showDialog({
+                    type: 'confirm',
+                    title: '刪除年段',
+                    message: "刪除此年段會將其下班級轉移至其他年段，確定刪除嗎？",
+                    onConfirm: () => {
+                        const remainingGroups = groups.filter(g => g.id !== groupId);
+                        const targetGroupId = remainingGroups[0].id; 
+                        
+                        const updatedClassGroups = { ...classGroups };
+                        Object.keys(updatedClassGroups).forEach(cls => {
+                            if (updatedClassGroups[cls] === groupId) {
+                                updatedClassGroups[cls] = targetGroupId;
+                            }
+                        });
 
-      const triggerFileAction = (type, id = null) => { setScanType(type); setTargetDayId(id); fileInputRef.current.click(); };
+                        setGroups(remainingGroups);
+                        setClassGroups(updatedClassGroups);
+                        saveToStorage('groups', remainingGroups);
+                        saveToStorage('classGroups', updatedClassGroups);
+                        if (activeGroupId === groupId) setActiveGroupId(targetGroupId);
+                    }
+                });
+            };
 
-      // --- 行程增刪功能 ---
-      const addDay = () => {
-        const newId = Date.now(); let nextDate = new Date();
-        if (itinerary.length > 0) { const lastDate = new Date(itinerary[itinerary.length - 1].date); lastDate.setDate(lastDate.getDate() + 1); nextDate = lastDate; } 
-        else if (budgetSettings.startDate) { nextDate = new Date(budgetSettings.startDate); }
-        const dateStr = nextDate.toISOString().split('T')[0];
-        const newDay = { id: newId, date: dateStr, weekday: getWeekday(dateStr), content: '', transport: '', stay: '', food: '', highlights: '', photo: null };
-        setItinerary([...itinerary, newDay]); setTimeout(() => scrollToDay(itinerary.length), 100);
-      };
-      const removeDay = (id) => { if(confirm('確定要刪除這一天嗎？')) setItinerary(itinerary.filter(d => d.id !== id)); };
-      const updateItinerary = (id, field, value) => { setItinerary(itinerary.map(item => item.id === id ? { ...item, [field]: value } : item)); };
+            const addClass = () => {
+                showDialog({
+                    type: 'prompt',
+                    title: '建立新班級',
+                    message: '請輸入新班級名稱 (例如: 901)',
+                    onConfirm: (newClassName) => {
+                        if (newClassName && !classes[newClassName]) {
+                            const updatedClasses = { ...classes, [newClassName]: [] };
+                            const updatedClassGroups = { ...classGroups, [newClassName]: newClassGroup };
+                            
+                            setClasses(updatedClasses);
+                            setClassGroups(updatedClassGroups);
+                            saveToStorage('classes', updatedClasses);
+                            saveToStorage('classGroups', updatedClassGroups);
+                            
+                            setEditClass(newClassName);
+                            setActiveGroupId(newClassGroup);
+                            setSelectedClass(newClassName);
+                            showToast(`班級 ${newClassName} 已新增`);
+                        } else if (classes[newClassName]) {
+                            showDialog({ type: 'alert', message: "該班級已存在！" });
+                        }
+                    }
+                });
+            };
 
-      const handleAddExpense = () => {
-        if (!newExpense.item || !newExpense.amount) return;
-        setExpenses([...expenses, { id: Date.now(), ...newExpense, amount: parseFloat(newExpense.amount) }]);
-        setNewExpense({ ...newExpense, item: '', amount: '', note: '' });
-      };
-      const handleDeleteExpense = (id) => { if (confirm('確定要刪除這筆記錄嗎？')) setExpenses(expenses.filter(e => e.id !== id)); };
+            const deleteClass = (className) => {
+                showDialog({
+                    type: 'confirm',
+                    title: '刪除班級',
+                    message: `確定要刪除 ${className} 班及其所有學生名單嗎？(紀錄不會被刪除)`,
+                    onConfirm: () => {
+                        const updatedClasses = { ...classes };
+                        const updatedClassGroups = { ...classGroups };
+                        delete updatedClasses[className];
+                        delete updatedClassGroups[className];
+                        
+                        setClasses(updatedClasses);
+                        setClassGroups(updatedClassGroups);
+                        saveToStorage('classes', updatedClasses);
+                        saveToStorage('classGroups', updatedClassGroups);
+                        
+                        const remainingClasses = Object.keys(updatedClasses);
+                        if (remainingClasses.length > 0) setEditClass(remainingClasses[0]);
+                        else setEditClass('');
+                    }
+                });
+            };
 
-      const handleAddShoppingItem = () => {
-        if (!newShopItem.item) return;
-        setShoppingList([...shoppingList, { id: Date.now(), ...newShopItem, budget: parseFloat(newShopItem.budget) || 0, splitCount: parseInt(newShopItem.splitCount) || 1, bought: false }]);
-        setNewShopItem({ item: '', budget: '', store: '', priority: 'high', type: 'self', note: '', splitCount: 1 });
-      };
-      const toggleShoppingItem = (id) => setShoppingList(shoppingList.map(item => item.id === id ? { ...item, bought: !item.bought } : item));
-      const deleteShoppingItem = (id) => { if (confirm('確定刪除？')) setShoppingList(shoppingList.filter(i => i.id !== id)); };
+            const addStudent = () => {
+                if (!newStudent.id || !newStudent.name || !editClass) return;
+                if (classes[editClass].some(s => s.id === newStudent.id)) {
+                    showDialog({ type: 'alert', message: "座號已存在！" });
+                    return;
+                }
+                const updatedClasses = { ...classes };
+                updatedClasses[editClass] = [...updatedClasses[editClass], { ...newStudent }].sort((a, b) => parseInt(a.id) - parseInt(b.id));
+                setClasses(updatedClasses);
+                saveToStorage('classes', updatedClasses);
+                setNewStudent({ id: '', name: '' });
+            };
 
-      const togglePackingItem = (id) => setPackingList(packingList.map(item => item.id === id ? { ...item, checked: !item.checked } : item));
-      const addPackingItemToCategory = (category) => {
-          if(!newPackingItemText) return;
-          setPackingList([...packingList, { id: Date.now(), category: category, item: newPackingItemText, checked: false }]);
-          setNewPackingItemText(''); setActivePackingCategory(null);
-      };
-      const deletePackingItem = (id) => setPackingList(packingList.filter(i => i.id !== id));
-      const addPackingCategory = () => { if(newCategoryName && !packingCategories.includes(newCategoryName)) { setPackingCategories([...packingCategories, newCategoryName]); setNewCategoryName(''); }};
-      const deletePackingCategory = (category) => { if(confirm(`確定刪除「${category}」？`)) { setPackingCategories(packingCategories.filter(c => c !== category)); setPackingList(packingList.filter(item => item.category !== category)); }};
+            const deleteStudent = (studentId) => {
+                const updatedClasses = { ...classes };
+                updatedClasses[editClass] = updatedClasses[editClass].filter(s => s.id !== studentId);
+                setClasses(updatedClasses);
+                saveToStorage('classes', updatedClasses);
+            };
 
-      const handleBatchImport = () => {
-          if (!batchText) return;
-          const items = batchText.split('\n').filter(line => line.trim() !== '');
-          if (batchType === 'shopping') {
-              const newItems = items.map(line => ({ id: Date.now() + Math.random(), item: line.trim(), budget: 0, store: '', priority: 'medium', type: 'self', note: '', splitCount: 1, bought: false }));
-              setShoppingList([...shoppingList, ...newItems]);
-          } else if (batchType === 'packing') {
-              const newItems = items.map(line => ({ id: Date.now() + Math.random(), category: '📝 自訂', item: line.trim(), checked: false }));
-              setPackingList([...packingList, ...newItems]);
-          }
-          setBatchText(''); setShowBatchModal(false); alert(`已匯入 ${items.length} 個項目！`);
-      };
+            // 批次匯入核心邏輯
+            const handleBatchImport = () => {
+                if (!batchText.trim()) return;
+                
+                const lines = batchText.split('\n').map(l => l.trim()).filter(l => l);
+                const currentStudents = classes[editClass] || [];
+                let nextId = 1;
+                if (currentStudents.length > 0) {
+                    nextId = Math.max(...currentStudents.map(s => parseInt(s.id) || 0)) + 1;
+                }
 
-      const fetchExchangeRate = async () => {
-        try {
-            const res = await fetch('https://api.exchangerate-api.com/v4/latest/JPY');
-            const data = await res.json();
-            if(data?.rates?.TWD) {
-                setBudgetSettings({ ...budgetSettings, exchangeRate: data.rates.TWD });
-                alert(`匯率已更新為: ${data.rates.TWD}`);
-            }
-        } catch(e) { alert('無法抓取匯率，請手動輸入'); }
-      };
+                let importCount = 0;
+                const newStudents = [];
 
-      const addMethod = (m) => { if(m && !paymentMethods.includes(m)) setPaymentMethods([...paymentMethods, m]); };
-      const removeMethod = (m) => setPaymentMethods(paymentMethods.filter(i => i !== m));
-      const addPlatform = (p) => { if(p && !bookingPlatforms.includes(p)) setBookingPlatforms([...bookingPlatforms, p]); };
-      const removePlatform = (p) => setBookingPlatforms(bookingPlatforms.filter(i => i !== p));
-
-      const totalSpentConvertedTWD = expenses.reduce((acc, curr) => acc + Math.round(curr.amount * getExchangeRate(curr.currency)), 0);
-      const remainingBudget = budgetSettings.totalTWD - totalSpentConvertedTWD;
-
-      const shoppingStats = shoppingList.reduce((acc, item) => {
-        if (item.type === 'agent') { acc.agentCount++; acc.agentTotal += item.budget; }
-        else if (item.type === 'split') { acc.splitCount++; acc.splitTotal += item.budget; }
-        else { acc.selfCount++; acc.selfTotal += item.budget; }
-        return acc;
-      }, { agentTotal: 0, agentCount: 0, selfTotal: 0, selfCount: 0, splitTotal: 0, splitCount: 0 });
-
-      const exportToExcel = () => {
-        const wb = XLSX.utils.book_new();
-        const itineraryData = itinerary.map(d => ({ '日期': d.date, '星期': d.weekday, '主要行程': d.content, '交通': d.transport, '住宿': d.stay, '亮點': d.highlights, '美食': d.food }));
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(shoppingList.map(s => ({ '類別': s.priority, '項目': s.item, '日幣': s.budget }))), '戰利品');
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(expenses.map(e => ({ '日期': e.date, '項目': e.item, '金額': e.amount, '幣別': e.currency }))), '記帳');
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(itineraryData), '行程手冊');
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(packingList.map(p => ({ '項目': p.item, '已帶': p.checked ? 'V' : '' }))), '行李');
-        XLSX.writeFile(wb, `關西螃蟹之旅_完整報表.xlsx`);
-        setShowSettingsModal(false);
-      };
-
-      // --- Modals ---
-      const SettingsModal = () => {
-        const [tempMethod, setTempMethod] = useState('');
-        const [tempPlatform, setTempPlatform] = useState('');
-        return (
-            <div className="fixed inset-0 z-50 flex items-center justify-center modal-backdrop" onClick={() => setShowSettingsModal(false)}>
-              <div className="bg-white w-11/12 max-w-md rounded-3xl p-6 fade-in shadow-2xl h-4/5 flex flex-col" onClick={e => e.stopPropagation()}>
-                <div className="flex justify-between items-center mb-4 border-b pb-2">
-                    <h3 className="font-bold text-2xl text-gray-800">⚙️ 設定</h3>
-                    <button onClick={() => setShowSettingsModal(false)}><Icons.X size={30}/></button>
-                </div>
-                <button onClick={exportToExcel} className="w-full bg-[#2E7D32] text-white font-bold text-lg py-3 rounded-xl shadow-md flex items-center justify-center gap-2 mb-4 hover:bg-[#1B5E20] transition-colors shrink-0"><Icons.FileSpreadsheet size={24}/> 匯出 Excel 報表</button>
-                <div className="flex-1 overflow-y-auto space-y-6 no-scrollbar pb-10">
-                    <div className="bg-[#E0F2F1] p-4 rounded-xl border-2 border-[#80CBC4]">
-                        <h4 className="font-bold text-xl text-[#00695C] mb-3 flex items-center gap-2"><Icons.Calendar/> 旅遊日期</h4>
-                        <div><label className="text-sm text-gray-600 font-bold ml-1">旅遊開始日期</label><div className="flex gap-2"><input type="date" value={budgetSettings.startDate} onChange={e => setBudgetSettings({...budgetSettings, startDate: e.target.value})} className="w-full p-2 rounded-lg border-2 border-[#80CBC4] outline-none font-bold text-xl text-gray-800"/><button onClick={updateItineraryDates} className="bg-[#26A69A] text-white px-3 py-1 rounded-lg font-bold text-sm shrink-0">更新日期</button></div></div>
-                    </div>
-                    <div>
-                        <h4 className="font-bold text-lg text-gray-600 mb-2">支付工具 (增/刪)</h4>
-                        <div className="flex gap-2 mb-2 w-full"><input value={tempMethod} onChange={e => setTempMethod(e.target.value)} placeholder="新增..." className="flex-1 bg-gray-100 rounded-lg px-3 py-2 outline-none min-w-0" /><button onClick={() => { addMethod(tempMethod); setTempMethod(''); }} className="bg-gray-800 text-white px-4 rounded-lg font-bold shrink-0 flex items-center justify-center"><Icons.Plus size={20}/></button></div>
-                        <div className="flex flex-wrap gap-2">{paymentMethods.map(m => (<div key={m} className="bg-gray-50 border px-3 py-1 rounded-full text-sm font-bold flex items-center gap-2">{m} <button onClick={() => removeMethod(m)} className="text-gray-400 hover:text-red-400"><Icons.X size={14}/></button></div>))}</div>
-                    </div>
-                    <div>
-                        <h4 className="font-bold text-lg text-gray-600 mb-2">支付平台 (增/刪)</h4>
-                        <div className="flex gap-2 mb-2 w-full"><input value={tempPlatform} onChange={e => setTempPlatform(e.target.value)} placeholder="新增平台..." className="flex-1 bg-gray-100 rounded-lg px-3 py-2 outline-none min-w-0" /><button onClick={() => { addPlatform(tempPlatform); setTempPlatform(''); }} className="bg-[#4ECDC4] text-white px-4 rounded-lg font-bold shrink-0 flex items-center justify-center"><Icons.Plus size={20}/></button></div>
-                        <div className="flex flex-wrap gap-2">{bookingPlatforms.map(p => (<div key={p} className="bg-gray-50 border px-3 py-1 rounded-full text-sm font-bold flex items-center gap-2">{p} <button onClick={() => removePlatform(p)} className="text-gray-400 hover:text-red-400"><Icons.X size={14}/></button></div>))}</div>
-                    </div>
-                    <div className="bg-[#FFF3E0] p-4 rounded-xl border-2 border-[#FFE0B2]">
-                        <h4 className="font-bold text-xl text-[#F57C00] mb-3 flex items-center gap-2"><Icons.Coins/> 匯率設定 (對台幣)</h4>
-                        <div className="space-y-3">
-                            <div><label className="text-sm text-gray-600 font-bold ml-1">台幣總預算</label><div className="flex items-center bg-white rounded-lg px-2 border-2 border-[#FFE0B2]"><span className="text-gray-400 font-bold text-xl">$</span><input type="number" value={budgetSettings.totalTWD} onChange={e => setBudgetSettings({...budgetSettings, totalTWD: parseInt(e.target.value)||0})} className="w-full p-2 outline-none font-bold text-2xl text-gray-800"/></div></div>
-                            <div className="grid grid-cols-2 gap-3">{CURRENCIES.filter(c => c.code !== 'TWD').map(c => (<div key={c.code}><label className="text-xs text-gray-500 font-bold">{c.label}</label><input type="number" step="0.001" value={budgetSettings.rates[`${c.code}_TWD`] || 0} onChange={e => setBudgetSettings({...budgetSettings, rates: {...budgetSettings.rates, [`${c.code}_TWD`]: parseFloat(e.target.value)||0}})} className="w-full p-2 rounded-lg border-2 border-[#FFE0B2] outline-none font-bold text-lg text-gray-800"/></div>))}</div>
-                        </div>
-                    </div>
-                </div>
-              </div>
-            </div>
-        );
-      };
-
-      const BatchModal = () => (
-        <div className="fixed inset-0 z-50 flex items-center justify-center modal-backdrop" onClick={() => setShowBatchModal(false)}>
-            <div className="bg-white w-11/12 max-w-sm rounded-2xl p-5 fade-in" onClick={e => e.stopPropagation()}>
-                <h3 className="font-bold text-xl text-gray-800 mb-3 text-center">📋 批次匯入 {batchType === 'shopping' ? '戰利品' : '行李'}</h3>
-                <textarea className="w-full h-40 bg-gray-50 border-2 border-gray-200 rounded-xl p-3 outline-none font-bold text-gray-700" placeholder="貼上清單，一行一項..." value={batchText} onChange={e => setBatchText(e.target.value)}></textarea>
-                <div className="flex gap-2 mt-4">
-                    <button onClick={() => setShowBatchModal(false)} className="flex-1 py-3 text-gray-400 font-bold">取消</button>
-                    <button onClick={handleBatchImport} className="flex-1 bg-[#4ECDC4] text-white py-3 rounded-xl font-bold korean-3d-btn">開始匯入</button>
-                </div>
-            </div>
-        </div>
-      );
-
-      const TabButton = ({ id, IconComp, label, bgColor, activeColor }) => (
-        <button 
-            onClick={() => { setActiveTab(id); }} 
-            className={`flex flex-col items-center justify-center rounded-2xl py-1 transition-all duration-150 w-full h-full relative overflow-hidden group
-            ${activeTab === id ? 'translate-y-1 shadow-none ring-2 ring-offset-1' : 'shadow-[0_4px_0_0_rgba(0,0,0,0.2)] hover:-translate-y-0.5 hover:shadow-[0_5px_0_0_rgba(0,0,0,0.2)]'}`}
-            style={{ 
-                backgroundColor: activeTab === id ? activeColor : bgColor, 
-                color: activeTab === id ? '#fff' : '#555',
-                borderColor: activeTab === id ? activeColor : 'transparent'
-            }}
-        >
-          <IconComp size={30} className="mb-0.5 drop-shadow-sm z-10" />
-          <span className="text-sm font-black z-10 drop-shadow-sm tracking-wide">{label}</span>
-          {activeTab === id && <div className="absolute inset-0 bg-black/10 z-0"></div>}
-        </button>
-      );
-
-      return (
-        <div className="flex flex-col h-full bg-white w-full max-w-4xl mx-auto shadow-2xl overflow-hidden relative font-sans text-gray-900">
-          
-          {isScanning && <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-black/90 text-white"><Icons.Loader size={60} className="loading-spin mb-4 text-[#FF6B6B]" /><div className="text-3xl font-bold animate-pulse">處理中...</div></div>}
-          <input type="file" accept="image/*" ref={fileInputRef} onChange={handleFileSelect} className="hidden" />
-          {showSettingsModal && <SettingsModal />}
-          {showExportModal && <div className="fixed inset-0 z-50 flex items-center justify-center modal-backdrop" onClick={() => setShowExportModal(false)}><div className="bg-white w-11/12 max-w-sm rounded-2xl p-6 fade-in" onClick={e => e.stopPropagation()}><h3 className="font-bold text-2xl text-gray-800 mb-4 text-center">📊 匯出 Excel</h3><button onClick={exportToExcel} className="w-full bg-[#207245] text-white font-bold text-xl py-4 rounded-xl korean-3d-btn border-2 border-black flex justify-center items-center gap-2 mb-2"><Icons.FileSpreadsheet size={24} /> 下載報表</button><button onClick={() => setShowExportModal(false)} className="w-full text-gray-500 font-bold py-3 text-lg">取消</button></div></div>}
-          {showBatchModal && <BatchModal />}
-
-          <div className="safe-area-top"></div>
-
-          <div className="bg-[#FF6B6B] px-5 py-3 relative overflow-hidden border-b-4 border-black shrink-0">
-            <div className="absolute top-4 right-4 z-20"><button onClick={() => setShowSettingsModal(true)} className="text-white hover:text-gray-100 bg-white/20 p-2 rounded-full"><Icons.Settings size={26} /></button></div>
-            <h1 className="text-3xl font-bold text-white tracking-widest flex items-center gap-2 relative z-10 drop-shadow-[2px_2px_0_rgba(0,0,0,0.3)]">2026大關西🦀散策</h1>
-            <div className="mt-2 flex items-center justify-between text-white bg-black/20 rounded-xl p-2 text-sm font-bold">
-                <div className="flex gap-2 items-center"><span className="opacity-90">剩餘</span><span className="font-bold text-xl text-[#4ECDC4] drop-shadow-md">${remainingBudget.toLocaleString()}</span></div>
-                <div className="h-4 w-20 bg-black/30 rounded-full overflow-hidden border border-white/30"><div className="h-full bg-[#4ECDC4]" style={{ width: `${Math.min((totalSpentConvertedTWD / budgetSettings.totalTWD) * 100, 100)}%` }}></div></div>
-                <div className="flex gap-2 items-center"><span className="opacity-90">已花</span><span className="font-bold text-lg">${totalSpentConvertedTWD.toLocaleString()}</span></div>
-            </div>
-          </div>
-
-          <div className="flex-1 overflow-hidden relative bg-[#E0F7FA]">
-            {activeTab === 'itinerary' && (
-              <div className="h-full flex flex-col p-4">
-                <div className="flex gap-3 overflow-x-auto no-scrollbar mb-3 shrink-0 py-1">
-                  {itinerary.map((day, index) => (<button key={day.id} onClick={() => scrollToDay(index)} className={`shrink-0 w-12 h-12 rounded-full font-bold text-lg border-4 border-white shadow-md flex items-center justify-center transition-all ${currentDayIndex === index ? 'scale-110 ring-2 ring-black' : 'opacity-70'}`} style={{ backgroundColor: BUTTON_COLORS[index % BUTTON_COLORS.length], color: 'white' }}>{formatDate(day.date)}</button>))}
-                  <button onClick={addDay} className="shrink-0 w-12 h-12 rounded-full bg-white border-4 border-dashed border-gray-400 flex items-center justify-center text-gray-400 hover:text-[#FF6B6B]"><Icons.Plus size={24}/></button>
-                </div>
-                <div ref={dayScrollRef} className="flex-1 flex overflow-x-auto snap-x-mandatory no-scrollbar gap-4 h-full" onScroll={(e) => { const index = Math.round(e.target.scrollLeft / e.target.offsetWidth); setCurrentDayIndex(index); }}>
-                    {itinerary.map((day, index) => {
-                        const dayTotal = getDailyTotal(day.date);
-                        return (
-                            <div key={day.id} className="w-full shrink-0 snap-center flex flex-col h-full">
-                                <div className="bg-white border-4 border-black rounded-3xl shadow-xl flex flex-col relative h-full overflow-hidden">
-                                    <div className="bg-gray-50 border-b-2 border-dashed border-gray-300 p-3 flex justify-between items-center shrink-0">
-                                        <div className="flex items-center gap-2"><span className="font-black text-3xl text-gray-800">{formatDate(day.date)}</span><span className="text-xl font-bold text-gray-400">({getWeekday(day.date)})</span></div>
-                                        <div className="flex gap-2"><button onClick={() => triggerFileAction('itinerary', day.id)} className="p-2 bg-[#E1BEE7] text-[#9C27B0] rounded-xl border border-black shadow active:translate-y-1"><Icons.Camera size={18}/></button><button onClick={() => removeDay(day.id)} className="p-2 bg-gray-100 text-gray-500 rounded-xl border border-gray-300 hover:text-red-500"><Icons.Trash2 size={18}/></button></div>
-                                    </div>
-                                    <div className="flex-1 overflow-y-auto no-scrollbar p-4 space-y-4 paper-texture">
-                                        <div className="bg-white/90 rounded-2xl p-3 border-2 border-gray-100 shadow-sm"><div className="flex items-center gap-2 text-[#0097A7] font-bold text-lg mb-2"><Icons.Map size={24}/> 主要行程</div><textarea value={day.content} onChange={(e) => updateItinerary(day.id, 'content', e.target.value)} className="w-full bg-transparent rounded-xl p-1 text-lg font-bold text-gray-800 outline-none resize-none border-b-2 border-dashed border-gray-200 focus:border-[#4ECDC4]" rows={4} placeholder="輸入今日詳細行程..." /></div>
-                                        <div className="flex gap-3">
-                                            <div className="flex-1 bg-white/90 rounded-2xl p-2 border-2 border-gray-100 shadow-sm"><div className="flex items-center gap-1 text-[#E64A19] font-bold text-sm mb-1"><Icons.Star size={18}/> 亮點</div><input value={day.highlights} onChange={(e) => updateItinerary(day.id, 'highlights', e.target.value)} className="w-full bg-transparent p-1 text-base font-bold outline-none text-gray-700" placeholder="必去..." /></div>
-                                            <div className="flex-1 bg-white/90 rounded-2xl p-2 border-2 border-gray-100 shadow-sm"><div className="flex items-center gap-1 text-[#F57C00] font-bold text-sm mb-1"><Icons.Utensils size={18}/> 美食</div><input value={day.food} onChange={(e) => updateItinerary(day.id, 'food', e.target.value)} className="w-full bg-transparent p-1 text-base font-bold outline-none text-gray-700" placeholder="必吃..." /></div>
-                                        </div>
-                                        <div className="flex gap-3">
-                                            <div className="flex-1 bg-white/90 rounded-2xl p-2 border-2 border-gray-100 shadow-sm"><div className="flex items-center gap-1 text-[#455A64] font-bold text-sm mb-1"><Icons.Train size={18}/> 交通</div><input value={day.transport} onChange={(e) => updateItinerary(day.id, 'transport', e.target.value)} className="w-full bg-transparent p-1 text-base font-bold outline-none text-gray-700" placeholder="搭車..." /></div>
-                                            <div className="flex-1 bg-white/90 rounded-2xl p-2 border-2 border-gray-100 shadow-sm"><div className="flex items-center gap-1 text-[#5C6BC0] font-bold text-sm mb-1"><Icons.Home size={18}/> 住宿</div><input value={day.stay} onChange={(e) => updateItinerary(day.id, 'stay', e.target.value)} className="w-full bg-transparent p-1 text-base font-bold outline-none text-gray-700" placeholder="飯店..." /></div>
-                                        </div>
-                                        <div className="pt-1"><div className="flex items-center gap-2 text-gray-500 font-bold text-sm mb-2"><Icons.Camera size={18}/> 打卡 / 照片日記</div><div onClick={() => triggerFileAction('photo', day.id)} className="w-full h-40 rounded-2xl border-4 border-dashed border-gray-300 flex items-center justify-center cursor-pointer hover:bg-white/50 overflow-hidden relative bg-white/30 group transition-all">{day.photo ? <img src={day.photo} alt="Daily" className="w-full h-full object-cover" /> : <div className="flex flex-col items-center text-gray-400 group-hover:text-[#FF6B6B] transition-colors"><Icons.Image size={32}/><span className="text-xs font-bold mt-1">點擊上傳</span></div>}</div></div>
-                                    </div>
-                                    <div className="p-3 border-t-2 border-gray-100 bg-gray-50 flex justify-between items-center shrink-0"><span className="text-xs font-bold text-gray-400">花費 ${dayTotal.toLocaleString()}</span><button onClick={(e) => openGoogleMaps(e, day.content)} className="bg-[#E0F7FA] text-[#00BCD4] px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-1 hover:bg-[#B2EBF2] border border-[#B2EBF2]"><Icons.Navigation size={16}/> 導航</button></div>
-                                </div>
-                            </div>
-                        );
-                    })}
-                </div>
-              </div>
-            )}
-
-            {activeTab === 'expenses' && (
-              <div className="h-full flex flex-col p-4 overflow-hidden">
-                <div className="bg-white rounded-3xl shadow-xl border-4 border-gray-100 p-4 mb-4 shrink-0">
-                    <div className="flex justify-between items-center mb-3"><h3 className="font-bold text-xl text-gray-800">💰 快速記帳</h3><button onClick={() => triggerFileAction('receipt')} className="bg-[#6C5CE7] text-white px-3 py-1 rounded-xl text-sm font-bold flex items-center gap-2 shadow-md active:translate-y-1"><Icons.Camera size={16}/> 拍收據</button></div>
-                    <div className="space-y-2">
-                      <div className="flex gap-2"><select value={newExpense.date} onChange={e => setNewExpense({...newExpense, date: e.target.value})} className="bg-gray-100 rounded-xl px-2 py-2 outline-none text-sm font-bold w-32 border-2 border-gray-200">{itinerary.map(d => <option key={d.id} value={d.date}>{formatDate(d.date)}</option>)}</select><select value={newExpense.category} onChange={e => setNewExpense({...newExpense, category: e.target.value})} className="bg-gray-100 rounded-xl px-2 py-2 outline-none text-sm font-bold flex-1 border-2 border-gray-200">{CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}</select></div>
-                      <div className="flex gap-2"><select value={newExpense.method} onChange={e => setNewExpense({...newExpense, method: e.target.value})} className="bg-gray-100 rounded-xl px-2 py-2 outline-none text-xs font-bold flex-1 border-2 border-gray-200">{paymentMethods.map(m => <option key={m} value={m}>{m}</option>)}</select><select value={newExpense.platform} onChange={e => setNewExpense({...newExpense, platform: e.target.value})} className="bg-gray-100 rounded-xl px-2 py-2 outline-none text-xs font-bold flex-1 border-2 border-gray-200">{bookingPlatforms.map(p => <option key={p} value={p}>{p}</option>)}</select></div>
-                      <input placeholder="買了什麼？" value={newExpense.item} onChange={e => setNewExpense({...newExpense, item: e.target.value})} className="w-full text-lg font-bold border-b-4 border-dashed border-gray-300 focus:border-[#FF9F43] outline-none py-1 bg-transparent" />
-                      <div className="flex gap-2">
-                        <div className="flex-1 flex gap-2"><input type="number" placeholder="金額" value={newExpense.amount} onChange={e => setNewExpense({...newExpense, amount: e.target.value})} className="w-full bg-gray-100 rounded-xl px-3 py-2 font-bold text-xl outline-none border-2 border-gray-200" /><select value={newExpense.currency} onChange={e => setNewExpense({...newExpense, currency: e.target.value})} className="bg-gray-100 rounded-xl px-1 outline-none font-bold text-sm border-2 border-gray-200 w-32">{CURRENCIES.map(c => <option key={c.code} value={c.code}>{c.label}</option>)}</select></div>
-                      </div>
-                      <button onClick={handleAddExpense} className="w-full bg-[#FF9F43] text-white font-bold text-lg py-2 rounded-2xl korean-3d-btn border-2 border-black flex justify-center items-center gap-2 mt-2">✨ 記一筆</button>
-                    </div>
-                </div>
-                <div className="flex-1 overflow-y-auto no-scrollbar pb-24">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {(expenseFilter === 'all' ? expenses : expenses.filter(e => e.date === expenseFilter)).slice().reverse().map(expense => (
-                        <div key={expense.id} className="bg-white p-3 rounded-2xl border-2 border-gray-100 shadow-sm flex justify-between items-center h-20">
-                        <div className="flex-1 overflow-hidden"><div className="text-xs text-gray-500 font-bold mb-1">{formatDate(expense.date)} • {expense.category}</div><div className="text-lg font-bold text-gray-900 truncate pr-2">{expense.item}</div><div className="text-xs text-gray-400 font-bold mt-1">{expense.method}</div></div>
-                        <div className="text-right shrink-0"><div className="text-xl font-bold text-[#FF9F43]">{CURRENCIES.find(c => c.code === expense.currency)?.symbol}{expense.amount.toLocaleString()}</div>{expense.currency !== 'TWD' && <div className="text-xs text-gray-400 font-bold">≈ ${Math.round(expense.amount * getExchangeRate(expense.currency))}</div>}<button onClick={() => handleDeleteExpense(expense.id)} className="text-gray-300 hover:text-red-400 mt-1 p-2"><Icons.Trash2 size={16} /></button></div></div>
-                    ))}
-                    </div>
-                </div>
-              </div>
-            )}
-
-            {activeTab === 'shopping' && (
-              <div className="h-full overflow-y-auto p-4 pb-24 no-scrollbar">
-                <div className="flex gap-2 text-white mb-4">
-                    <div className="flex-1 bg-[#FF6B81] p-3 rounded-2xl border-2 border-black shadow-md"><div className="text-sm font-bold opacity-90">🙆‍♀️ 自用</div><div className="font-bold text-2xl">¥{shoppingStats.selfTotal.toLocaleString()}</div></div>
-                    <div className="flex-1 bg-[#6C5CE7] p-3 rounded-2xl border-2 border-black shadow-md"><div className="text-sm font-bold opacity-90">📦 代購收</div><div className="font-bold text-2xl text-white">${Math.round(shoppingStats.agentTotal * getExchangeRate('JPY')).toLocaleString()}</div></div>
-                </div>
-                <div className="bg-white p-5 rounded-3xl shadow-lg border-2 border-gray-100 mb-6">
-                    <div className="flex bg-gray-100 p-1 rounded-xl mb-3 border-2 border-gray-200">
-                        {['self', 'agent', 'split'].map(type => ( <button key={type} onClick={() => setNewShopItem({...newShopItem, type})} className={`flex-1 py-2 rounded-lg text-lg font-bold transition-all ${newShopItem.type === type ? 'bg-white shadow text-black' : 'text-gray-400'}`}>{type === 'self' ? '自用' : type === 'agent' ? '代購' : '分帳'}</button> ))}
-                    </div>
-                    <div className="flex gap-2 mb-2"><button onClick={() => { setBatchType('shopping'); setShowBatchModal(true); }} className="w-full bg-[#E0F2F1] text-[#00695C] py-2 rounded-xl font-bold mb-1 border-2 border-[#80CBC4] flex items-center justify-center gap-2"><Icons.ListPlus size={20}/> 批次匯入</button></div>
-                    <div className="flex gap-3 mb-3">
-                        <select value={newShopItem.priority} onChange={e => setNewShopItem({...newShopItem, priority: e.target.value})} className="bg-gray-50 border-2 border-gray-200 rounded-xl px-2 outline-none text-base font-bold w-32"><option value="high">🔴 必買</option><option value="medium">🟡 選購</option><option value="low">🟢 可買</option></select>
-                        <input placeholder="戰利品名稱..." value={newShopItem.item} onChange={e => setNewShopItem({...newShopItem, item: e.target.value})} className="flex-1 bg-gray-50 border-2 border-gray-200 rounded-xl px-4 py-3 outline-none font-bold text-xl text-gray-800" />
-                    </div>
-                    <div className="flex gap-3 mb-3"><input type="number" placeholder="日幣 ¥" value={newShopItem.budget} onChange={e => setNewShopItem({...newShopItem, budget: e.target.value})} className="flex-1 bg-gray-50 border-2 border-gray-200 rounded-xl px-4 py-3 outline-none text-xl font-bold" /></div>
-                    {(newShopItem.type === 'agent' || newShopItem.type === 'split') && ( <div className="flex gap-3 mb-3 animate-in fade-in">{newShopItem.type === 'agent' && <input placeholder="幫誰買?" value={newShopItem.note} onChange={e => setNewShopItem({...newShopItem, note: e.target.value})} className="flex-1 bg-[#EDE7F6] border-2 border-[#6C5CE7] rounded-xl px-4 py-3 outline-none text-[#6C5CE7] font-bold text-lg" />}{newShopItem.type === 'split' && <div className="flex-1 flex items-center bg-[#FFF3E0] border-2 border-[#FFA502] rounded-xl px-4 text-[#FFA502] font-bold"><span className="text-sm mr-2">人數:</span><input type="number" value={newShopItem.splitCount} onChange={e => setNewShopItem({...newShopItem, splitCount: e.target.value})} className="w-full bg-transparent outline-none text-xl" /></div>}</div> )}
-                    <button onClick={handleAddShoppingItem} className="w-full bg-[#FF6B81] text-white py-3 rounded-2xl border-2 border-black korean-3d-btn font-bold text-xl flex items-center justify-center gap-2 mt-2"><Icons.Plus size={24}/> 加入清單</button>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                  {shoppingList.filter(i => !i.bought).map(item => (
-                    <div key={item.id} className="bg-white p-4 rounded-2xl border-4 shadow-sm flex items-center justify-between" style={{ borderColor: item.type === 'agent' ? '#6C5CE7' : item.type === 'split' ? '#FFA502' : '#FF6B81' }}>
-                        <div className="flex items-center gap-4 cursor-pointer w-full" onClick={() => toggleShoppingItem(item.id)}>
-                            <div className={`w-4 h-full self-stretch rounded-full ${item.type === 'agent' ? 'bg-[#6C5CE7]' : item.type === 'split' ? 'bg-[#FFA502]' : 'bg-[#FF6B81]'}`}></div>
-                            <div className="flex-1 overflow-hidden">
-                                <div className="flex items-center gap-2"><span className={`text-xs px-2 py-1 rounded-lg shrink-0 text-white font-bold shadow-sm ${item.priority === 'high' ? 'bg-red-500' : item.priority === 'medium' ? 'bg-yellow-400' : 'bg-green-400'}`}>{item.priority === 'high' ? '必買' : item.priority === 'medium' ? '選購' : '可買'}</span><span className="font-bold text-xl text-gray-800 truncate">{item.item}</span></div>
-                                <div className="text-sm text-gray-500 font-bold mt-1 flex items-center gap-2"><span className="bg-gray-100 px-2 rounded">¥{item.budget.toLocaleString()}</span><span className="text-gray-300">➜</span><span className="text-gray-900 font-bold text-lg">{item.type === 'split' ? `$${Math.round((item.budget * getExchangeRate('JPY')) / item.splitCount)} /人` : `$${Math.round(item.budget * getExchangeRate('JPY'))}`}</span></div>
-                                {(item.type === 'agent' || item.type === 'split') && ( <div className="text-xs font-bold text-gray-400 mt-2 bg-gray-50 w-fit px-2 py-1 rounded">{item.type === 'agent' ? `給: ${item.note}` : `${item.splitCount}人分帳`}</div> )}
-                            </div>
-                        </div>
-                        <button onClick={() => deleteShoppingItem(item.id)} className="text-gray-300 p-2 shrink-0 hover:text-red-400"><Icons.Trash2 size={24}/></button>
-                    </div>
-                  ))}
-                </div>
-                {shoppingList.filter(i => i.bought).length > 0 && <div className="text-gray-400 text-lg font-bold mt-6 mb-3 border-b-2 border-gray-200 pb-1">已購買完成</div>}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">{shoppingList.filter(i => i.bought).map(item => (<div key={item.id} onClick={() => toggleShoppingItem(item.id)} className="bg-gray-100 p-3 rounded-xl border-2 border-gray-200 flex items-center gap-3 opacity-60"><Icons.Check size={20} className="text-gray-500"/><span className="line-through text-gray-500 font-bold text-lg">{item.item}</span></div>))}</div>
-              </div>
-            )}
-            
-            {activeTab === 'packing' && (
-                <div className="h-full overflow-y-auto p-4 pb-24 no-scrollbar">
-                    {/* Add Category Section */}
-                    <div className="bg-white p-4 rounded-3xl shadow-lg border-2 border-gray-100 mb-6">
-                        <div className="flex gap-2">
-                            <input value={newCategoryName} onChange={e => setNewCategoryName(e.target.value)} placeholder="新增分類名稱 (如: 攝影裝備)..." className="flex-1 bg-gray-50 border-2 border-gray-200 rounded-xl px-4 py-2 outline-none font-bold text-lg" />
-                            <button onClick={addPackingCategory} className="bg-[#6C5CE7] text-white px-4 rounded-xl font-bold flex items-center"><Icons.Plus size={20}/> 分類</button>
-                        </div>
-                    </div>
+                lines.forEach(line => {
+                    const match = line.match(/^(\d+)[\.\s]+(.+)$/);
+                    let id, name;
+                    if (match) {
+                        id = match[1]; name = match[2].trim();
+                    } else {
+                        id = nextId.toString(); name = line; nextId++;
+                    }
                     
-                    <div className="space-y-6">
-                        {packingCategories.map(cat => {
-                            const items = packingList.filter(i => i.category === cat);
-                            return (
-                                <div key={cat} className="animate-in fade-in slide-in-from-bottom-2">
-                                    <div className="flex justify-between items-center mb-3 ml-2">
-                                        <h3 className="font-bold text-xl text-gray-800 flex items-center gap-2"><span className="w-2 h-6 bg-[#FF6B6B] rounded-full"></span>{cat}</h3>
-                                        <div className="flex gap-2">
-                                            {/* Add Item to Category Toggle */}
-                                            <button onClick={() => setActivePackingCategory(activePackingCategory === cat ? null : cat)} className={`p-1 rounded-lg border-2 ${activePackingCategory === cat ? 'bg-[#FF6B6B] text-white border-[#FF6B6B]' : 'bg-white text-gray-400 border-gray-300'}`}><Icons.Plus size={18}/></button>
-                                            <button onClick={() => deletePackingCategory(cat)} className="text-gray-300 hover:text-red-400 p-1"><Icons.Trash2 size={18}/></button>
-                                        </div>
+                    const idExists = currentStudents.some(s => s.id === id) || newStudents.some(s => s.id === id);
+                    if (!idExists) {
+                        newStudents.push({ id, name });
+                        importCount++;
+                    }
+                });
+
+                if (importCount > 0) {
+                    const updatedClass = [...currentStudents, ...newStudents].sort((a, b) => parseInt(a.id) - parseInt(b.id));
+                    const updatedClasses = { ...classes, [editClass]: updatedClass };
+                    setClasses(updatedClasses);
+                    saveToStorage('classes', updatedClasses);
+                    showToast(`成功匯入 ${importCount} 位學生！`);
+                } else {
+                    showDialog({ type: 'alert', message: "沒有匯入任何新學生，可能是座號全數重複，或格式不對。" });
+                }
+                
+                setBatchText('');
+                setModal({ isOpen: false, type: null, student: null });
+            };
+
+            const addNewTag = () => {
+                if (!newTag.label) return;
+                const typeKey = newTag.type;
+                const newTagObj = {
+                    id: Date.now().toString(),
+                    label: newTag.label,
+                    value: typeKey === 'positive' ? Math.abs(newTag.value) : -Math.abs(newTag.value)
+                };
+                
+                setTags(prev => {
+                    const updated = { ...prev, [typeKey]: [...prev[typeKey], newTagObj] };
+                    saveToStorage('tags', updated);
+                    return updated;
+                });
+                setNewTag({ label: '', value: 1, type: newTag.type });
+            };
+
+            const deleteTag = (type, tagId) => {
+                setTags(prev => {
+                    const updated = { ...prev, [type]: prev[type].filter(t => t.id !== tagId) };
+                    saveToStorage('tags', updated);
+                    return updated;
+                });
+            };
+
+            const startEditTag = (tag) => {
+                setEditingTagId(tag.id);
+                setEditTagInput({ label: tag.label, value: Math.abs(tag.value) });
+            };
+
+            const saveEditTag = (type, tagId) => {
+                if (!editTagInput.label.trim()) return;
+                const absVal = Math.max(1, Math.abs(Number(editTagInput.value) || 1));
+                const finalValue = type === 'positive' ? absVal : -absVal;
+
+                setTags(prev => {
+                    const updated = {
+                        ...prev,
+                        [type]: prev[type].map(t => t.id === tagId ? { ...t, label: editTagInput.label.trim(), value: finalValue } : t)
+                    };
+                    saveToStorage('tags', updated);
+                    return updated;
+                });
+                setEditingTagId(null);
+            };
+
+            const exportData = () => {
+                const backupData = { groups, classes, classGroups, tags, records, leaveStatus, exportDate: new Date().toISOString() };
+                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupData, null, 2));
+                const a = document.createElement('a');
+                a.href = dataStr;
+                a.download = `課程登記本備份_${new Date().toLocaleDateString()}.json`;
+                a.click();
+            };
+
+            const importData = (event) => {
+                const file = event.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const data = JSON.parse(e.target.result);
+                        if (data.classes && data.tags) {
+                            showDialog({
+                                type: 'confirm',
+                                title: '資料還原',
+                                message: "匯入備份將覆蓋目前所有資料，確定繼續嗎？",
+                                onConfirm: () => {
+                                    if (data.groups) setGroups(data.groups);
+                                    if (data.classGroups) setClassGroups(data.classGroups);
+                                    setClasses(data.classes);
+                                    setTags(data.tags);
+                                    if (data.records) setRecords(data.records);
+                                    if (data.leaveStatus) setLeaveStatus(data.leaveStatus);
+                                    
+                                    saveToStorage('groups', data.groups || DEFAULT_GROUPS);
+                                    saveToStorage('classes', data.classes);
+                                    saveToStorage('classGroups', data.classGroups || DEFAULT_CLASS_GROUPS);
+                                    saveToStorage('tags', data.tags);
+                                    saveToStorage('records', data.records || {});
+                                    saveToStorage('leave', data.leaveStatus || {});
+                                    
+                                    showToast("資料已成功還原！");
+                                    setView('main');
+                                }
+                            });
+                        }
+                    } catch (err) {
+                        showDialog({ type: 'alert', title: '錯誤', message: "讀取檔案失敗，格式不正確。" });
+                    }
+                };
+                reader.readAsText(file);
+                event.target.value = '';
+            };
+
+            const currentClassStudents = selectedClass ? (classes[selectedClass] || []) : [];
+            const filteredStudents = currentClassStudents.filter(s => 
+                s.name.includes(searchKeyword) || s.id.includes(searchKeyword)
+            );
+
+            // 多顏色標籤提供年段切換使用
+            const colorPalette = ['bg-[#00704A]', 'bg-[#ea580c]', 'bg-blue-600', 'bg-purple-600', 'bg-pink-600'];
+
+            return (
+                <div className="min-h-screen p-4 md:p-6 pb-24 relative">
+                    {view === 'main' ? (
+                        <>
+                            {/* --- 頂部控制列 --- */}
+                            <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+                                <h1 className="text-2xl md:text-3xl font-bold text-gray-800 flex items-center gap-2">
+                                    <Icon name="pen-tool" className="text-[#00704A]" />
+                                    課程表現登記本
+                                </h1>
+                                
+                                <div className="flex flex-wrap items-center gap-2 md:gap-3 w-full md:w-auto justify-end">
+                                    <div className="flex bg-gray-200/80 rounded-xl p-1 shadow-inner overflow-x-auto max-w-[220px] sm:max-w-none no-scrollbar">
+                                        {groups.map((group, idx) => (
+                                            <button
+                                                key={group.id}
+                                                onClick={() => setActiveGroupId(group.id)}
+                                                className={`px-4 py-1.5 rounded-lg font-bold transition-all whitespace-nowrap ${
+                                                    activeGroupId === group.id 
+                                                        ? `${colorPalette[idx % colorPalette.length]} text-white shadow-md transform scale-[1.02]` 
+                                                        : 'text-gray-600 hover:bg-gray-300'
+                                                }`}
+                                            >
+                                                {group.name}
+                                            </button>
+                                        ))}
+                                    </div>
+
+                                    <div className="relative">
+                                        <select
+                                            value={selectedClass}
+                                            onChange={(e) => setSelectedClass(e.target.value)}
+                                            className="text-lg py-2 pl-4 pr-10 rounded-xl border-2 border-gray-200 bg-white shadow-sm focus:border-[#00704A] focus:outline-none font-medium min-w-[120px] cursor-pointer"
+                                            style={{
+                                                backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
+                                                backgroundPosition: 'right 0.75rem center',
+                                                backgroundRepeat: 'no-repeat',
+                                                backgroundSize: '1.2em 1.2em'
+                                            }}
+                                        >
+                                            {Object.keys(classes).filter(cls => classGroups[cls] === activeGroupId).map(cls => (
+                                                <option key={cls} value={cls}>{cls} 班</option>
+                                            ))}
+                                        </select>
                                     </div>
                                     
-                                    {/* Inline Add Item Form */}
-                                    {activePackingCategory === cat && (
-                                        <div className="flex gap-2 mb-3 px-1">
-                                            <input autoFocus value={newPackingItemText} onChange={e => setNewPackingItemText(e.target.value)} placeholder={`新增物品到 ${cat}...`} className="flex-1 bg-white border-2 border-[#FF6B6B] rounded-xl px-3 py-2 outline-none font-bold text-lg" />
-                                            <button onClick={() => addPackingItemToCategory(cat)} className="bg-[#FF6B6B] text-white px-4 rounded-xl font-bold">加入</button>
-                                        </div>
-                                    )}
-
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                        {items.map(item => (
-                                            <div key={item.id} onClick={() => togglePackingItem(item.id)} className={`p-4 rounded-2xl border-2 flex items-center justify-between transition-all cursor-pointer ${item.checked ? 'bg-gray-100 border-gray-200 opacity-60' : 'bg-white border-gray-200 shadow-sm'}`}>
-                                                <div className="flex items-center gap-4"><div className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center ${item.checked ? 'bg-[#4ECDC4] border-[#4ECDC4]' : 'border-gray-300'}`}>{item.checked && <Icons.Check size={16} className="text-white"/>}</div><span className={`text-xl font-bold ${item.checked ? 'line-through text-gray-400' : 'text-gray-800'}`}>{item.item}</span></div>
-                                                <button onClick={(e) => { e.stopPropagation(); deletePackingItem(item.id); }} className="text-gray-300 hover:text-red-400 p-2"><Icons.Trash2 size={20}/></button>
-                                            </div>
-                                        ))}
-                                        {items.length === 0 && <div className="text-gray-400 text-sm italic p-2">暫無物品</div>}
-                                    </div>
+                                    <button 
+                                        onClick={() => setView('settings')}
+                                        className="flex items-center justify-center gap-2 bg-gray-100 text-gray-700 py-2.5 px-4 rounded-xl shadow-sm hover:bg-gray-200 transition-colors font-medium"
+                                    >
+                                        <Icon name="settings" size={18} />
+                                        <span className="hidden md:inline">管理後台</span>
+                                    </button>
                                 </div>
-                            )
-                        })}
-                    </div>
+                            </div>
+
+                            {/* --- 搜尋列 --- */}
+                            <div className="max-w-7xl mx-auto relative mb-6">
+                                <Icon name="search" className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+                                <input 
+                                    type="text" 
+                                    placeholder="搜尋座號或姓名..." 
+                                    value={searchKeyword}
+                                    onChange={(e) => setSearchKeyword(e.target.value)}
+                                    className="w-full bg-white border-2 border-gray-200 rounded-2xl py-3 pl-10 pr-4 focus:outline-none focus:border-[#00704A] shadow-sm transition-colors text-lg"
+                                />
+                            </div>
+
+                            {/* --- 學生列表網格區 --- */}
+                            {!selectedClass || currentClassStudents.length === 0 ? (
+                                <div className="text-center py-20 text-gray-400 bg-white rounded-3xl border border-dashed border-gray-300 max-w-7xl mx-auto">
+                                    <Icon name="users" size={48} className="mx-auto mb-4 opacity-50" />
+                                    <p className="text-lg">此年段目前沒有班級或學生資料</p>
+                                    <button onClick={() => setView('settings')} className="mt-4 text-[#00704A] font-semibold hover:underline">
+                                        前往管理後台建立名單
+                                    </button>
+                                </div>
+                            ) : (
+                                <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 md:gap-5">
+                                    {filteredStudents.map(student => {
+                                        const studentKey = `${selectedClass}-${student.id}`;
+                                        const studentRecords = records[studentKey] || [];
+                                        const isLeave = leaveStatus[studentKey] || false;
+                                        const lastRecord = studentRecords.length > 0 ? studentRecords[0] : null;
+                                        
+                                        const scoreSum = studentRecords.reduce((sum, r) => {
+                                            if (r.type === '加分' || r.type === '扣分') return sum + (r.value || 0);
+                                            return sum;
+                                        }, 0);
+
+                                        return (
+                                            <div key={student.id} className={`p-4 rounded-2xl border-b-4 shadow-sm flex flex-col relative transition-all duration-300 hover:-translate-y-1 ${
+                                                isLeave ? 'bg-blue-50 border-blue-200 border-b-blue-300' : 'bg-white border-gray-200 border-b-gray-300'
+                                            }`}>
+                                                
+                                                {scoreSum !== 0 && !isLeave && (
+                                                    <div className={`absolute -top-3 -left-2 text-white text-sm font-bold min-w-[28px] h-7 px-2 rounded-full flex items-center justify-center border-2 border-white shadow-sm ${scoreSum > 0 ? 'bg-green-500' : 'bg-red-500'}`}>
+                                                        {scoreSum > 0 ? `+${scoreSum}` : scoreSum}
+                                                    </div>
+                                                )}
+
+                                                <button 
+                                                    onClick={() => toggleLeaveStatus(student.id)}
+                                                    className={`absolute top-2 right-2 p-1.5 rounded-lg transition-colors ${
+                                                        isLeave ? 'bg-blue-600 text-white shadow-sm' : 'bg-gray-100 text-gray-400 hover:bg-gray-200 hover:text-gray-600'
+                                                    }`}
+                                                    title="標記請假/取消"
+                                                >
+                                                    {isLeave ? <Icon name="user-x" size={16} /> : <Icon name="user-check" size={16} />}
+                                                </button>
+
+                                                <div className={`text-xl font-bold text-center border-b pb-2 mb-2 ${isLeave ? 'text-blue-800 border-blue-200' : 'text-gray-700 border-gray-100'}`}>
+                                                    <span className="text-sm mr-1 opacity-60">{student.id}.</span>
+                                                    {student.name}
+                                                    <div className={`text-xs font-normal mt-1 truncate h-4 ${isLeave ? 'text-blue-600' : 'text-gray-400'}`}>
+                                                        {lastRecord ? `${lastRecord.date.substring(5,10)} ${lastRecord.detail}` : '尚無紀錄'}
+                                                    </div>
+                                                </div>
+                                                
+                                                <div className={`flex flex-col gap-2 mb-3 overflow-y-auto pr-1 custom-scrollbar ${isLeave ? 'opacity-40 pointer-events-none' : ''}`} style={{maxHeight: '160px'}}>
+                                                    {tags.positive.map(tag => (
+                                                        <button key={tag.id} onClick={() => addRecord(student.id, '加分', tag.label, tag.value)} className="flex items-center justify-between bg-green-50 text-green-700 border border-green-200 py-1.5 px-2 rounded-lg font-medium active:scale-95 transition-all text-sm hover:bg-green-100">
+                                                            <span className="truncate flex items-center gap-1"><Icon name="thumbs-up" size={12}/> {tag.label}</span>
+                                                            <span className="font-bold flex-shrink-0">+{tag.value}</span>
+                                                        </button>
+                                                    ))}
+                                                    {tags.negative.map(tag => (
+                                                        <button key={tag.id} onClick={() => addRecord(student.id, '扣分', tag.label, tag.value)} className="flex items-center justify-between bg-red-50 text-red-700 border border-red-200 py-1.5 px-2 rounded-lg font-medium active:scale-95 transition-all text-sm hover:bg-red-100">
+                                                            <span className="truncate flex items-center gap-1"><Icon name="thumbs-down" size={12}/> {tag.label}</span>
+                                                            <span className="font-bold flex-shrink-0">{tag.value}</span>
+                                                        </button>
+                                                    ))}
+                                                </div>
+
+                                                <div className="flex gap-2 mt-auto pt-2 border-t border-gray-100/50">
+                                                    <button onClick={() => setModal({ isOpen: true, type: 'grade', student })} disabled={isLeave} className={`flex-1 font-semibold py-1.5 rounded-lg text-sm transition-colors ${isLeave ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-indigo-50 text-indigo-600 hover:bg-indigo-100'}`}>
+                                                        成績
+                                                    </button>
+                                                    <button onClick={() => setModal({ isOpen: true, type: 'history', student })} className="flex-1 bg-gray-100 text-gray-600 font-semibold py-1.5 rounded-lg text-sm flex items-center justify-center gap-1 hover:bg-gray-200 transition-colors">
+                                                        <Icon name="history" size={14} /> 紀錄
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            )}
+                        </>
+                    ) : (
+                        <div className="max-w-5xl mx-auto bg-white rounded-3xl shadow-sm border border-gray-200 p-6 md:p-8">
+                            <div className="flex items-center justify-between mb-8 border-b border-gray-100 pb-4">
+                                <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                                    <Icon name="settings" className="text-gray-500" /> 系統管理後台
+                                </h2>
+                                <button onClick={() => setView('main')} className="flex items-center gap-1 text-gray-500 hover:text-gray-800 font-medium py-2 px-4 rounded-xl hover:bg-gray-100 transition-colors">
+                                    <Icon name="chevron-left" size={20} /> 返回主畫面
+                                </button>
+                            </div>
+
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                <div className="space-y-6">
+                                    {/* 年段管理 */}
+                                    <section className="bg-orange-50 p-5 rounded-2xl border border-orange-100">
+                                        <h3 className="text-lg font-bold text-gray-700 mb-4 flex items-center gap-2">
+                                            <Icon name="users" size={20}/> 年段分類管理
+                                        </h3>
+                                        <div className="flex gap-2 mb-4">
+                                            <input type="text" placeholder="輸入新年段 (如: 國二)" value={newGroupName} onChange={e => setNewGroupName(e.target.value)} className="flex-1 p-2 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-orange-500" />
+                                            <button onClick={addGroup} className="bg-orange-600 text-white px-3 py-2 rounded-lg hover:bg-orange-700 transition-colors font-medium text-sm flex items-center gap-1">
+                                                <Icon name="plus" size={16}/> 新增
+                                            </button>
+                                        </div>
+                                        <div className="flex flex-wrap gap-2">
+                                            {groups.map(g => (
+                                                <div key={g.id} className="flex items-center bg-white border border-orange-200 rounded-lg pl-3 pr-1 py-1 text-sm shadow-sm">
+                                                    <span className="font-semibold text-gray-700 mr-2">{g.name}</span>
+                                                    <button onClick={() => deleteGroup(g.id)} className="text-gray-400 hover:bg-red-50 hover:text-red-500 p-1 rounded-md transition-colors"><Icon name="x" size={14}/></button>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </section>
+
+                                    {/* 班級名單管理 */}
+                                    <section className="bg-gray-50 p-5 rounded-2xl border border-gray-100">
+                                        <h3 className="text-lg font-bold text-gray-700 flex items-center gap-2 mb-4">
+                                            <Icon name="users" size={20}/> 班級名單管理
+                                        </h3>
+                                        <div className="flex gap-2 mb-4 bg-white p-2 rounded-xl border border-gray-200 shadow-sm items-center">
+                                            <select value={newClassGroup} onChange={(e) => setNewClassGroup(e.target.value)} className="p-2 border-r border-gray-200 text-sm focus:outline-none font-medium bg-transparent cursor-pointer">
+                                                {groups.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
+                                            </select>
+                                            <button onClick={addClass} className="flex-1 text-sm bg-blue-50 text-blue-700 py-2 rounded-lg font-medium hover:bg-blue-100 flex justify-center items-center gap-1">
+                                                <Icon name="plus" size={16}/> 建立新班級
+                                            </button>
+                                        </div>
+
+                                        {Object.keys(classes).length > 0 && (
+                                            <>
+                                                <div className="flex items-center gap-2 mb-4">
+                                                    <div className="relative flex-1">
+                                                        <select value={editClass} onChange={(e) => setEditClass(e.target.value)} className="w-full p-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 bg-white font-medium cursor-pointer" style={{ backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`, backgroundPosition: 'right 0.75rem center', backgroundRepeat: 'no-repeat', backgroundSize: '1.2em 1.2em' }}>
+                                                            {Object.keys(classes).map((cls) => {
+                                                                const gName = groups.find(g => g.id === classGroups[cls])?.name || '未知';
+                                                                return <option key={cls} value={cls}>{cls} 班 ({gName})</option>
+                                                            })}
+                                                        </select>
+                                                    </div>
+                                                    <button onClick={() => deleteClass(editClass)} className="p-2.5 text-red-500 hover:bg-red-50 rounded-lg border border-red-200 bg-white"><Icon name="trash-2" size={20} /></button>
+                                                </div>
+
+                                                <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                                                    <div className="p-3 bg-gray-100 border-b border-gray-200 flex flex-col gap-2">
+                                                        <div className="flex gap-2">
+                                                            <input type="number" placeholder="座號" value={newStudent.id} onChange={e => setNewStudent({...newStudent, id: e.target.value})} className="w-1/4 p-2 rounded-md border border-gray-300 text-sm focus:outline-none focus:border-blue-500" />
+                                                            <input type="text" placeholder="單筆輸入姓名" value={newStudent.name} onChange={e => setNewStudent({...newStudent, name: e.target.value})} onKeyDown={(e) => e.key === 'Enter' && addStudent()} className="flex-1 p-2 rounded-md border border-gray-300 text-sm focus:outline-none focus:border-blue-500" />
+                                                            <button onClick={addStudent} className="bg-blue-600 text-white p-2 rounded-md hover:bg-blue-700"><Icon name="plus" size={18} /></button>
+                                                        </div>
+                                                        {/* 批次匯入按鈕恢復！ */}
+                                                        <button 
+                                                            onClick={() => { setBatchText(''); setModal({ isOpen: true, type: 'batchImport' }); }} 
+                                                            className="w-full py-2 mt-1 bg-white border border-dashed border-gray-400 rounded-md text-sm text-gray-600 hover:bg-gray-50 flex justify-center items-center gap-2 font-bold transition-colors"
+                                                        >
+                                                            <Icon name="clipboard" size={16}/> 批次貼上學生名單
+                                                        </button>
+                                                    </div>
+                                                    <ul className="max-h-[250px] overflow-y-auto custom-scrollbar divide-y divide-gray-100">
+                                                        {classes[editClass]?.map(student => (
+                                                            <li key={student.id} className="p-3 flex justify-between items-center hover:bg-gray-50 text-sm">
+                                                                <span><span className="text-gray-400 w-6 inline-block">{student.id}.</span> {student.name}</span>
+                                                                <button onClick={() => deleteStudent(student.id)} className="text-gray-400 hover:text-red-500 p-1"><Icon name="trash-2" size={16} /></button>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            </>
+                                        )}
+                                    </section>
+                                </div>
+
+                                <div className="space-y-6">
+                                    {/* 標籤設定 */}
+                                    <section className="bg-gray-50 p-5 rounded-2xl border border-gray-100">
+                                        <h3 className="text-lg font-bold text-gray-700 mb-4 flex items-center gap-2">
+                                            <Icon name="pen-tool" size={20}/> 表現標籤設定
+                                        </h3>
+                                        
+                                        <div className="flex gap-2 mb-4 bg-white p-3 rounded-xl border border-gray-200">
+                                            <select value={newTag.type} onChange={e => setNewTag({...newTag, type: e.target.value})} className="w-1/4 p-2 rounded-md border border-gray-300 text-sm bg-gray-50 focus:outline-none cursor-pointer">
+                                                <option value="positive">加分</option>
+                                                <option value="negative">扣分</option>
+                                            </select>
+                                            <input type="text" placeholder="項目名稱" value={newTag.label} onChange={e => setNewTag({...newTag, label: e.target.value})} className="flex-1 p-2 rounded-md border border-gray-300 text-sm focus:outline-none focus:border-blue-500" />
+                                            <input type="number" placeholder="值" value={newTag.value} min="1" onChange={e => setNewTag({...newTag, value: e.target.value})} className="w-16 p-2 rounded-md border border-gray-300 text-sm text-center focus:outline-none focus:border-blue-500" />
+                                            <button onClick={addNewTag} className="bg-blue-600 text-white p-2 rounded-md hover:bg-blue-700"><Icon name="plus" size={18} /></button>
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-3">
+                                            <div className="bg-white border border-green-200 rounded-xl overflow-hidden shadow-sm">
+                                                <div className="bg-green-50 px-3 py-2 text-sm font-bold text-green-800 border-b border-green-100 flex justify-between items-center">加分項目</div>
+                                                <ul className="divide-y divide-gray-100 p-2 max-h-[250px] overflow-y-auto custom-scrollbar">
+                                                    {tags.positive.map(tag => (
+                                                        <li key={tag.id} className="text-sm py-1.5 px-2 flex justify-between items-center bg-green-50/50 mb-1 rounded-lg border border-green-50">
+                                                            {editingTagId === tag.id ? (
+                                                                <div className="flex-1 flex gap-1 items-center mr-1">
+                                                                    <input type="text" value={editTagInput.label} onChange={e => setEditTagInput({...editTagInput, label: e.target.value})} className="flex-1 w-full p-1 text-xs border border-green-300 rounded outline-none" autoFocus />
+                                                                    <input type="number" value={editTagInput.value} onChange={e => setEditTagInput({...editTagInput, value: e.target.value})} className="w-10 p-1 text-xs border border-green-300 rounded text-center outline-none" />
+                                                                    <button onClick={() => saveEditTag('positive', tag.id)} className="text-white bg-green-500 hover:bg-green-600 p-1 rounded"><Icon name="check" size={12} /></button>
+                                                                </div>
+                                                            ) : (
+                                                                <>
+                                                                    <span className="truncate flex-1 text-gray-700">{tag.label} <span className="text-green-600 font-bold ml-1">+{tag.value}</span></span>
+                                                                    <div className="flex gap-1 shrink-0">
+                                                                        <button onClick={() => startEditTag(tag)} className="text-gray-400 hover:text-blue-500 p-1"><Icon name="pencil" size={14} /></button>
+                                                                        <button onClick={() => deleteTag('positive', tag.id)} className="text-gray-400 hover:text-red-500 p-1"><Icon name="x" size={14} /></button>
+                                                                    </div>
+                                                                </>
+                                                            )}
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                            
+                                            <div className="bg-white border border-red-200 rounded-xl overflow-hidden shadow-sm">
+                                                <div className="bg-red-50 px-3 py-2 text-sm font-bold text-red-800 border-b border-red-100 flex justify-between items-center">扣分項目</div>
+                                                <ul className="divide-y divide-gray-100 p-2 max-h-[250px] overflow-y-auto custom-scrollbar">
+                                                    {tags.negative.map(tag => (
+                                                        <li key={tag.id} className="text-sm py-1.5 px-2 flex justify-between items-center bg-red-50/50 mb-1 rounded-lg border border-red-50">
+                                                            {editingTagId === tag.id ? (
+                                                                <div className="flex-1 flex gap-1 items-center mr-1">
+                                                                    <input type="text" value={editTagInput.label} onChange={e => setEditTagInput({...editTagInput, label: e.target.value})} className="flex-1 w-full p-1 text-xs border border-red-300 rounded outline-none" autoFocus />
+                                                                    <input type="number" value={editTagInput.value} onChange={e => setEditTagInput({...editTagInput, value: e.target.value})} className="w-10 p-1 text-xs border border-red-300 rounded text-center outline-none" />
+                                                                    <button onClick={() => saveEditTag('negative', tag.id)} className="text-white bg-red-500 hover:bg-red-600 p-1 rounded"><Icon name="check" size={12} /></button>
+                                                                </div>
+                                                            ) : (
+                                                                <>
+                                                                    <span className="truncate flex-1 text-gray-700">{tag.label} <span className="text-red-600 font-bold ml-1">{tag.value}</span></span>
+                                                                    <div className="flex gap-1 shrink-0">
+                                                                        <button onClick={() => startEditTag(tag)} className="text-gray-400 hover:text-blue-500 p-1"><Icon name="pencil" size={14} /></button>
+                                                                        <button onClick={() => deleteTag('negative', tag.id)} className="text-gray-400 hover:text-red-500 p-1"><Icon name="x" size={14} /></button>
+                                                                    </div>
+                                                                </>
+                                                            )}
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </section>
+
+                                    {/* 資料備份與清除 */}
+                                    <section className="bg-blue-50 p-5 rounded-2xl border border-blue-100">
+                                        <h3 className="text-lg font-bold text-gray-700 mb-4 flex items-center gap-2">
+                                            <Icon name="save" size={20}/> 資料管理與備份
+                                        </h3>
+                                        
+                                        <div className="grid grid-cols-2 gap-3 mb-4">
+                                            <button onClick={exportData} className="flex items-center justify-center gap-2 bg-gray-800 text-white p-3 rounded-xl font-medium hover:bg-gray-900 transition-colors text-sm">
+                                                <Icon name="download" size={16}/> 下載備份 (.json)
+                                            </button>
+                                            <button onClick={() => fileInputRef.current?.click()} className="flex items-center justify-center gap-2 bg-white text-gray-700 border border-gray-300 p-3 rounded-xl font-medium hover:bg-gray-50 transition-colors text-sm">
+                                                <Icon name="upload" size={16}/> 匯入還原資料
+                                                <input type="file" ref={fileInputRef} onChange={importData} accept=".json" className="hidden" />
+                                            </button>
+                                        </div>
+
+                                        <div className="border border-red-200 bg-white rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                                            <div className="text-sm">
+                                                <strong className="text-red-600 block mb-1 flex items-center gap-1"><Icon name="alert-triangle" size={16}/> 清空紀錄</strong>
+                                                <span className="text-gray-500">刪除學生的加扣分與成績，但保留班級與名單設定</span>
+                                            </div>
+                                            <button onClick={clearAllRecords} className="whitespace-nowrap px-4 py-2 bg-red-50 text-red-600 border border-red-200 hover:bg-red-600 hover:text-white rounded-lg font-bold transition-colors text-sm">
+                                                一鍵清除
+                                            </button>
+                                        </div>
+                                    </section>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* 成績輸入 / 歷史紀錄 / 批次匯入 Modal */}
+                    {modal.isOpen && (
+                        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-40 p-4">
+                            <div className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
+                                
+                                <div className="bg-gray-50 px-6 py-4 border-b border-gray-100 flex justify-between items-center">
+                                    <h2 className="text-xl font-bold text-gray-800">
+                                        {modal.type === 'batchImport' ? '批次匯入學生名單' : modal.student?.name} 
+                                        {modal.type !== 'batchImport' && <span className="text-gray-500 text-base font-normal ml-2">({selectedClass}班 {modal.student?.id}號)</span>}
+                                    </h2>
+                                    <button onClick={() => setModal({ isOpen: false, type: null, student: null })} className="text-gray-400 hover:text-gray-600 p-1 rounded-full">
+                                        <Icon name="x" size={24} />
+                                    </button>
+                                </div>
+
+                                {/* 批次匯入內容 */}
+                                {modal.type === 'batchImport' && (
+                                    <div className="p-6">
+                                        <p className="text-sm text-gray-600 mb-3">
+                                            請將 Excel 或 Word 的名單直接貼在下方。<br/>
+                                            💡 支援格式：包含座號 (例: <code>1 王小明</code>) 或 純姓名 (系統將自動幫您接續編號)。
+                                        </p>
+                                        <textarea
+                                            value={batchText}
+                                            onChange={(e) => setBatchText(e.target.value)}
+                                            className="w-full h-48 p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#00704A] text-sm mb-4 resize-none"
+                                            placeholder="1 王小明&#10;2 陳小華&#10;李大仁 (自動編為3號)..."
+                                        ></textarea>
+                                        <button onClick={handleBatchImport} className="w-full bg-[#00704A] hover:bg-[#005a3b] text-white font-bold py-3 rounded-xl transition-colors">
+                                            確認匯入 ({editClass} 班)
+                                        </button>
+                                    </div>
+                                )}
+
+                                {modal.type === 'grade' && (
+                                    <div className="p-6">
+                                        <div className="mb-4">
+                                            <label className="block text-sm font-medium text-gray-700 mb-1">測驗項目</label>
+                                            <input type="text" value={gradeTitle} onChange={(e) => setGradeTitle(e.target.value)} className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:border-blue-500" />
+                                        </div>
+                                        <div className="mb-6">
+                                            <label className="block text-sm font-medium text-gray-700 mb-1">分數</label>
+                                            <input type="number" value={tempGrade} onChange={(e) => setTempGrade(e.target.value)} className="w-full border border-gray-300 rounded-lg p-3 text-2xl font-bold outline-none focus:border-blue-500" placeholder="100" autoFocus onKeyDown={(e) => {
+                                                if (e.key === 'Enter' && tempGrade) {
+                                                    addRecord(modal.student.id, '成績', gradeTitle, tempGrade);
+                                                    setTempGrade('');
+                                                    setModal({ isOpen: false, type: null, student: null });
+                                                }
+                                            }} />
+                                        </div>
+                                        <button onClick={() => {
+                                            if (!tempGrade) return;
+                                            addRecord(modal.student.id, '成績', gradeTitle, tempGrade);
+                                            setTempGrade('');
+                                            setModal({ isOpen: false, type: null, student: null });
+                                        }} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition-colors">確認送出</button>
+                                    </div>
+                                )}
+
+                                {modal.type === 'history' && (
+                                    <div className="p-0 max-h-[60vh] overflow-y-auto custom-scrollbar">
+                                        {(!records[`${selectedClass}-${modal.student?.id}`] || records[`${selectedClass}-${modal.student?.id}`].length === 0) ? (
+                                            <div className="p-8 text-center text-gray-400">目前沒有任何紀錄</div>
+                                        ) : (
+                                            <ul className="divide-y divide-gray-100">
+                                                {records[`${selectedClass}-${modal.student?.id}`].map(record => (
+                                                    <li key={record.id} className="p-4 flex justify-between items-center hover:bg-gray-50">
+                                                        <div>
+                                                            <div className="flex items-center gap-2 mb-1">
+                                                                <span className={`text-xs font-bold px-2 py-1 rounded-md ${record.type === '成績' ? 'bg-blue-100 text-blue-700' : record.type === '加分' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>{record.type}</span>
+                                                                <span className="font-semibold text-gray-800">{record.detail}</span>
+                                                                {record.value !== null && (
+                                                                    <span className={`font-bold ml-1 ${record.type === '加分' ? 'text-green-600' : record.type === '扣分' ? 'text-red-600' : 'text-blue-600'}`}>
+                                                                        {record.type === '加分' ? '+' : ''}{record.value} {record.type === '成績' ? '分' : ''}
+                                                                    </span>
+                                                                )}
+                                                            </div>
+                                                            <div className="text-xs text-gray-400">{record.date}</div>
+                                                        </div>
+                                                        <button onClick={() => deleteRecord(`${selectedClass}-${modal.student?.id}`, record.id)} className="text-gray-300 hover:text-red-500 p-2"><Icon name="trash-2" size={18} /></button>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* 自訂義全域 Dialog (取代 alert/confirm/prompt) */}
+                    {dialog.isOpen && (
+                        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+                            <div className="bg-white rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl p-6 relative">
+                                <h3 className="text-xl font-bold text-gray-800 mb-2">{dialog.title}</h3>
+                                <p className="text-gray-600 mb-5 leading-relaxed">{dialog.message}</p>
+                                
+                                {dialog.type === 'prompt' && (
+                                    <input
+                                        type="text"
+                                        id="dialog-prompt-input"
+                                        defaultValue={dialog.defaultValue}
+                                        autoFocus
+                                        className="w-full border-2 border-gray-200 rounded-xl p-3 mb-5 outline-none focus:border-[#00704A] transition-colors"
+                                        onKeyDown={(e) => {
+                                            if (e.key === 'Enter') {
+                                                if (dialog.onConfirm) dialog.onConfirm(e.target.value);
+                                                closeDialog();
+                                            }
+                                        }}
+                                    />
+                                )}
+
+                                <div className="flex justify-end gap-3 mt-2">
+                                    {dialog.type !== 'alert' && (
+                                        <button
+                                            onClick={closeDialog}
+                                            className="px-5 py-2.5 rounded-xl bg-gray-100 text-gray-700 font-bold hover:bg-gray-200 transition-colors"
+                                        >
+                                            取消
+                                        </button>
+                                    )}
+                                    <button
+                                        onClick={() => {
+                                            let val = null;
+                                            if (dialog.type === 'prompt') {
+                                                val = document.getElementById('dialog-prompt-input').value;
+                                            }
+                                            if (dialog.onConfirm) dialog.onConfirm(val);
+                                            closeDialog();
+                                        }}
+                                        className="px-5 py-2.5 rounded-xl bg-[#00704A] text-white font-bold hover:bg-[#005a3b] shadow-sm transition-colors"
+                                    >
+                                        確定
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {toast && (
+                        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-800/95 backdrop-blur text-white px-6 py-3 rounded-full shadow-lg flex items-center gap-2 z-50 transition-opacity">
+                            <Icon name="check-circle-2" size={20} className="text-green-400" />
+                            <span className="font-medium tracking-wide">{toast}</span>
+                        </div>
+                    )}
                 </div>
-            )}
-          </div>
+            );
+        }
 
-          <div className="bg-white border-t-2 border-gray-100 shrink-0 safe-area-bottom shadow-[0_-5px_15px_rgba(0,0,0,0.05)] grid grid-cols-4 gap-3 p-3 h-24 items-end pb-6 z-50 relative">
-            <TabButton id="itinerary" IconComp={Icons.Map} label="行程" bgColor="#FFECF2" activeColor="#FF6B81" />
-            <TabButton id="expenses" IconComp={Icons.Coins} label="記帳" bgColor="#FFF8E1" activeColor="#FFB74D" />
-            <TabButton id="shopping" IconComp={Icons.ShoppingBag} label="戰利品" bgColor="#E0F2F1" activeColor="#4DB6AC" />
-            <TabButton id="packing" IconComp={Icons.Suitcase} label="行李" bgColor="#F3E5F5" activeColor="#BA68C8" />
-          </div>
-
-        </div>
-      );
-    }
-    const root = ReactDOM.createRoot(document.getElementById('root'));
-    root.render(<App />);
-  </script>
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
 </body>
 </html>
+
